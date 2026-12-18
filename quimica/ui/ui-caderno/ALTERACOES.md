@@ -16,3 +16,12 @@
 - **Ampliar/reduzir**: − / + (25%–400%), «↔ Largura», «📄 Página inteira», Ctrl + roda do rato, dois dedos (cancela o traço começado). «✋ Mover» para deslocar com o dedo.
 - **Exportar**: «🖼️ Guardar PNG (esta página)» exporta a página inteira em 1240 × 1754, seja qual for o zoom; «📕 Guardar PDF (todas as páginas)» gera um PDF A4 com uma página por folha, sem bibliotecas (JPEG embutido).
 - Caneta Fino/Grosso. Testado: desenho, páginas, zoom, gesto de dois dedos, gravação após recarregar, PNG 1240×1754, PDF de 2 páginas A4 (pdfinfo).
+
+## v3 · scroll de páginas, títulos, capítulos e gravação na conta (2026-12-18, pedido do Ark)
+- As páginas ficam **umas por baixo das outras, em scroll contínuo** (como um PDF); «➕ Nova página» no fim. A página actual é a que está no centro (contorno dourado).
+- Cada página tem **título** e botão **📑 Capítulo** (a página passa a abrir um capítulo; cabeçalho verde). O **índice** (lista no topo) agrupa as páginas por capítulo e salta para a escolhida. 🗑 apaga a página (dois toques).
+- Papel por página; desfazer/refazer em qualquer página (histórico comum).
+- **Exportar**: «🖼️ PNG do visível» (o que está no ecrã, na resolução da página), «📄 PDF desta página», «📕 PDF do caderno» (todas, A4, com título e número de página).
+- Memória: só as páginas perto do ecrã têm canvas; as outras são redesenhadas a partir dos traços quando aparecem. Papel como imagem de fundo (uma por tipo).
+- **Gravação**: automática no dispositivo (IndexedDB) e, na versão escolar, na conta do aluno se o servidor tiver `lerCaderno`/`guardarCaderno` (a mais recente ganha). Código do servidor proposto em `servidor/caderno.gs` (ficheiro JSON por aluno e aula numa pasta privada do Drive do professor; usa contexto_/testeCT1_). **Não foi integrado no CT1-Google** (pasta do ChatGPT).
+- Testado: scroll, índice, títulos/capítulo, gravação após recarregar, nuvem simulada (outro dispositivo abre o mesmo caderno), PNG/PDF (pdfinfo), dois dedos.
