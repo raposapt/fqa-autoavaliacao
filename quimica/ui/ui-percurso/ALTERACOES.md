@@ -14,3 +14,7 @@
 - Inserido com `python ui-inject.py <html> ui-percurso`.
 
 **Testado:** Chrome a 1100 px e a 390 px. Testei o «Continuar», o «Seguinte», a troca de modo, os Recursos, a mudança de aula, o mapa e as aulas de revisão, sem erros.
+
+## v2 (2026-12-18, pedido do Ark)
+- Praticar = 🎮 Treino · 8 níveis, 📝 Verifica, 🎓 Exame (sem «Desafios»). O Treino só fica ✓ com os 4 níveis e o Boss (etapas 5 e 7 de stepsOf). openTab(7) abre o 5.
+- No início da aula, o botão grande fica **depois** de «O que vais aprender» («▶ Começar» na primeira vez, depois «▶ Continuar»). Retirados os dois cartões Estudar/Praticar (repetiam o menu).

@@ -32,3 +32,7 @@
 - Cliente: chave local por e-mail do aluno na versão escolar (computadores partilhados não misturam cadernos); entre local e conta, abre o mais recente.
 - Testes: gerar-escola.py PASS (todos) e simulação do servidor em node (grava/lê 30 páginas, encolhe, modo teste separado, token e aula inválidos recusados).
 - O código do servidor não vai para o GitHub (só a cópia de referência fica na pasta do PC).
+
+## v3.2 (2026-12-18, pedido do Ark)
+- Espessura: ✏️ seguido de 4 círculos de tamanhos diferentes (3, 6, 10, 16).
+- 🗑 numa página que abre capítulo retira **só o capítulo** (a página e as seguintes ficam). Apagar uma página pede confirmação e pode ser desfeito com ↶ (também retirar capítulo e limpar a única página).

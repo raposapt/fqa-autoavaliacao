@@ -73,12 +73,12 @@
  /* ---------- caderno ---------- */
  window.notebook=function(host){
   const code=(l()&&l().code)||'aula',key=who()+'|'+code;
-  let book={pages:[{paper:'Quadriculado',title:'',chap:false,lines:[]}],cur:0,when:0},hist=[],redo=[],tool=0,width=5,z=1,moving=false,ready=false,active=null,saveT=0,cloudT=0,status='';
+  let book={pages:[{paper:'Quadriculado',title:'',chap:false,lines:[]}],cur:0,when:0},hist=[],redo=[],tool=0,width=6,z=1,moving=false,ready=false,active=null,saveT=0,cloudT=0,status='';
   const pad=document.createElement('div');pad.className='scratch nb2';
   pad.innerHTML=
    '<div class="tools nbRow"><select class="nbPaper" aria-label="Papel desta página" title="Papel desta página"><option>Quadriculado</option><option>Pautado</option><option>Liso</option><option>Orbitais</option></select>'+
    '<span class="inks" role="group" aria-label="Cor da caneta">'+PENS().map(([n,c],i)=>'<button type="button" class="swatch" data-pen="'+i+'" aria-label="'+n+'" title="'+n+'" style="--pen:'+c+'"></button>').join('')+'</span>'+
-   '<button type="button" data-a="w" title="Espessura do traço">✏️ Fino</button><button type="button" data-pen="'+ERASER+'" title="Borracha">🧽 Borracha</button><button type="button" data-a="undo" title="Desfazer" aria-label="Desfazer">↶</button><button type="button" data-a="redo" title="Refazer" aria-label="Refazer">↷</button><button type="button" data-a="clear" title="Limpar a página que estás a ver">Limpar</button></div>'+
+   '<span class="nbSizes" role="group" aria-label="Espessura do lápis"><span aria-hidden="true">✏️</span>'+[3,6,10,16].map(w=>'<button type="button" data-size="'+w+'" aria-label="Espessura '+w+'" title="Espessura '+w+'"><i style="width:'+(w+4)+'px;height:'+(w+4)+'px"></i></button>').join('')+'</span><button type="button" data-pen="'+ERASER+'" title="Borracha">🧽 Borracha</button><button type="button" data-a="undo" title="Desfazer" aria-label="Desfazer">↶</button><button type="button" data-a="redo" title="Refazer" aria-label="Refazer">↷</button><button type="button" data-a="clear" title="Limpar a página que estás a ver">Limpar</button></div>'+
    '<div class="nbRow nbNav"><select class="nbIndex" aria-label="Índice do caderno"></select><span class="nbZoom"><button type="button" data-a="zout" aria-label="Reduzir">−</button><b class="nbZ">100%</b><button type="button" data-a="zin" aria-label="Ampliar">+</button></span><button type="button" data-a="fitw" title="Ajustar à largura">↔</button><button type="button" data-a="fitp">📄 Página inteira</button><button type="button" data-a="move" aria-pressed="false" title="Deslocar com o dedo sem escrever">✋</button></div>'+
    '<div class="sheetWrap" tabindex="0" aria-label="Páginas do caderno"><div class="nbList"></div><button type="button" class="nbAdd" data-a="add">➕ Nova página</button></div>'+
    '<div class="nbRow nbSave"><span>Exportar</span><button type="button" data-a="png">🖼️ PNG do visível</button><button type="button" data-a="pdf1">📄 PDF desta página</button><button type="button" class="go" data-a="pdf">📕 PDF do caderno</button></div>'+
@@ -100,8 +100,13 @@
     sec.innerHTML='<header><span class="nbN">'+(i+1)+'</span><input class="nbTitle" maxlength="80" aria-label="Título da página '+(i+1)+'" placeholder="'+(pg.chap?'Nome do capítulo':'Título da página (opcional)')+'"><button type="button" class="nbChap" aria-pressed="'+!!pg.chap+'" title="Esta página começa um capítulo">📑 Capítulo</button><button type="button" class="nbDel" title="Apagar esta página">🗑</button></header><div class="nbSheet"></div>';
     const t=sec.querySelector('.nbTitle');t.value=pg.title||'';t.oninput=()=>{pg.title=t.value;index();save()};
     sec.querySelector('.nbChap').onclick=()=>{pg.chap=!pg.chap;sec.classList.toggle('chap',pg.chap);sec.querySelector('.nbChap').setAttribute('aria-pressed',String(pg.chap));t.placeholder=pg.chap?'Nome do capítulo':'Título da página (opcional)';if(pg.chap&&!pg.title)t.focus();index();save()};
-    const d=sec.querySelector('.nbDel');let arm=0;d.onclick=()=>{if(!arm){d.textContent='Apagar?';d.classList.add('arm');arm=setTimeout(()=>{arm=0;d.textContent='🗑';d.classList.remove('arm')},3500);return}clearTimeout(arm);
-     if(book.pages.length>1){book.pages.splice(book.pages.indexOf(pg),1)}else{pg.lines=[];pg.title='';pg.chap=false}hist=hist.filter(h=>h.pg!==pg);redo=[];book.cur=Math.min(book.cur,book.pages.length-1);build();save()};
+    const d=sec.querySelector('.nbDel');let arm=0;d.title=pg.chap?'Retirar o capítulo (a página fica)':'Apagar esta página';
+    d.onclick=()=>{
+     if(pg.chap){pg.chap=false;hist.push({unchap:true,pg});redo=[];build();save();say('Capítulo retirado. A página e as seguintes ficaram iguais (↶ para desfazer)');return}
+     if(!arm){d.textContent='Apagar página?';d.classList.add('arm');arm=setTimeout(()=>{arm=0;d.textContent='🗑';d.classList.remove('arm')},3500);return}clearTimeout(arm);
+     const at=book.pages.indexOf(pg);
+     if(book.pages.length>1){book.pages.splice(at,1);hist.push({del:true,pg,at})}else{hist.push({reset:true,pg,prev:{lines:pg.lines,title:pg.title}});pg.lines=[];pg.title=''}
+     redo=[];book.cur=Math.min(book.cur,book.pages.length-1);build();save();say('Página apagada (↶ para desfazer)')};
     const sheet=sec.querySelector('.nbSheet');sheet.style.backgroundImage='url('+paperURL(pg.paper)+')';
     list.append(sec);views.set(pg,{sec,sheet,canvas:null,pen:null});io.observe(sec)});
    size();index();ui()}
@@ -111,7 +116,7 @@
   const esc1=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function ui(){const pg=page();if(!pg)return;sel.value=pg.paper;idx.value=String(book.cur);
    $('undo').disabled=!hist.length;$('redo').disabled=!redo.length;
-   pad.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pen===tool)));$('w').textContent=width>5?'✏️ Grosso':'✏️ Fino';
+   pad.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pen===tool)));pad.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===width&&tool!==ERASER)));
    views.forEach((v,p)=>v.sec.classList.toggle('cur',p===pg))}
   /* página actual = a que ocupa o centro da área visível */
   function current(){const r=wrap.getBoundingClientRect(),mid=r.top+r.height/2;let best=book.cur,dist=1e9;
@@ -150,11 +155,19 @@
    out.toBlob(b=>download(b,'Caderno-Quimica-'+code+'-visivel.png'),'image/png')}
   /* botões */
   pad.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{tool=+b.dataset.pen;wrap.style.cursor=tool===ERASER?'cell':'crosshair';ui()});
+  pad.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{width=+b.dataset.size;if(tool===ERASER){tool=0;wrap.style.cursor='crosshair'}ui()});
   sel.onchange=()=>{const pg=page();pg.paper=sel.value;const v=views.get(pg);if(v)v.sheet.style.backgroundImage='url('+paperURL(pg.paper)+')';save()};
   const act={
-   w:()=>{width=width>5?5:11},
-   undo:()=>{const h=hist.pop();if(!h)return;const i=h.pg.lines.lastIndexOf(h.line);if(i>=0)h.pg.lines.splice(i,1);redo.push(h);inkView(h.pg);save()},
-   redo:()=>{const h=redo.pop();if(!h||!book.pages.includes(h.pg))return;h.pg.lines.push(h.line);hist.push(h);inkView(h.pg);save()},
+   undo:()=>{const h=hist.pop();if(!h)return;redo.push(h);
+    if(h.del){book.pages.splice(Math.min(h.at,book.pages.length),0,h.pg);build();goTo(book.pages.indexOf(h.pg));save();return}
+    if(h.unchap){h.pg.chap=true;build();save();return}
+    if(h.reset){const cur={lines:h.pg.lines,title:h.pg.title};h.pg.lines=h.prev.lines;h.pg.title=h.prev.title;h.prev=cur;build();save();return}
+    redo.pop();const i=h.pg.lines.lastIndexOf(h.line);if(i>=0)h.pg.lines.splice(i,1);redo.push(h);inkView(h.pg);save()},
+   redo:()=>{const h=redo.pop();if(!h)return;
+    if(h.del){const i=book.pages.indexOf(h.pg);if(i>=0&&book.pages.length>1){book.pages.splice(i,1);hist.push(h);book.cur=Math.min(book.cur,book.pages.length-1);build();save()}return}
+    if(h.unchap){h.pg.chap=false;hist.push(h);build();save();return}
+    if(h.reset){const cur={lines:h.pg.lines,title:h.pg.title};h.pg.lines=h.prev.lines;h.pg.title=h.prev.title;h.prev=cur;hist.push(h);build();save();return}
+    if(!book.pages.includes(h.pg))return;h.pg.lines.push(h.line);hist.push(h);inkView(h.pg);save()},
    clear:()=>{const pg=page();if(!pg.lines.length)return;const line={clear:true,pts:[]};pg.lines.push(line);hist.push({pg,line});redo=[];inkView(pg);save()},
    add:()=>{book.pages.push({paper:page().paper,title:'',chap:false,lines:[]});build();goTo(book.pages.length-1);save()},
    zin:()=>zoom(z*1.25),zout:()=>zoom(z/1.25),fitw:()=>{const i=book.cur;zoom(1);goTo(i)},fitp:fitPage,

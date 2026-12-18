@@ -11,7 +11,7 @@
 #menu.uiP .steps2 button.ok:not(.cur){background:#e3f6e9;border-color:#2e9d4f;color:#0b4d2a}
 #menu.uiP .resList{display:flex;gap:6px;margin-top:8px}
 #menu.uiP .resList[hidden]{display:none}
-.uiStart{display:grid;gap:12px}
+.uiStart{display:grid;gap:12px;margin:14px 0 4px}
 .uiStart .go-big{width:100%;min-height:62px;font-size:19px;font-weight:800;border-radius:16px;background:var(--tone,#10594d);color:#fff;border:0;box-shadow:0 6px 18px #0002}
 .uiStart .go-big small{display:block;font-size:13px;font-weight:600;opacity:.9}
 .uiStart .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}

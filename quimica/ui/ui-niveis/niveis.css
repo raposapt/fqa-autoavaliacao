@@ -1,0 +1,81 @@
+/* ===== UI-NIVEIS · escurecimento progressivo, Boss, preferências (Claude, 2026-12-18) ===== */
+article.lv{--lv-bg:#fff;--lv-card:#fff;--lv-fg:#1b2a33;--lv-muted:#4b6564;--lv-line:#b6c8c0;--lv-acc:#66727e;
+ background:var(--lv-bg);color:var(--lv-fg);border-top:4px solid var(--tone,#10594d);
+ transition:background-color .45s ease,color .45s ease,box-shadow .45s ease}
+article.lv .quiet{color:var(--lv-muted)}
+article.lv #game>.box{transition:background-color .45s ease,border-color .45s ease}
+article.lv #levels button.active{background:var(--lv-acc);color:#fff;border-color:transparent}
+/* níveis claros */
+article.lv[data-lv="0"]{--lv-bg:#f6f7f8;--lv-acc:#66727e}
+article.lv[data-lv="1"]{--lv-bg:#edf4fb;--lv-acc:#216eaa}
+article.lv[data-lv="2"]{--lv-bg:#e5f4f5;--lv-acc:#00818b}
+article.lv[data-lv="3"]{--lv-bg:#dde4f6;--lv-card:#f8faff;--lv-acc:#344ab2}
+/* níveis escuros */
+article.lv[data-lv="4"]{--lv-bg:#3a3354;--lv-card:#4a4268;--lv-fg:#f1edfa;--lv-muted:#cfc5e6;--lv-line:#7e72a6;--lv-acc:#c77bb7}
+article.lv[data-lv="5"]{--lv-bg:#2a1a35;--lv-card:#3a2648;--lv-fg:#f6eaf4;--lv-muted:#d9bfd3;--lv-line:#7d5a86;--lv-acc:#d0558f}
+article.lv[data-lv="6"]{--lv-bg:#121a2c;--lv-card:#1d2740;--lv-fg:#e9eef8;--lv-muted:#b7c3d8;--lv-line:#4a5878;--lv-acc:#e05252}
+article.lv[data-lv="7"]{--lv-bg:#070b14;--lv-card:#121a2a;--lv-fg:#f3ead2;--lv-muted:#cdbf97;--lv-line:#6d5a2a;--lv-acc:#e3b23c}
+/* modo Escuro fixo nos níveis 1–4 */
+article.lv.lv-dark[data-lv="0"],article.lv.lv-dark[data-lv="1"],article.lv.lv-dark[data-lv="2"],article.lv.lv-dark[data-lv="3"]{--lv-bg:#18212b;--lv-card:#222e3a;--lv-fg:#e8eef2;--lv-muted:#aebdc6;--lv-line:#4d6070}
+/* modo Claro fixo nos níveis 5–8 */
+article.lv.lv-light{--lv-bg:#f6f7f8;--lv-card:#fff;--lv-fg:#1b2a33;--lv-muted:#4b6564;--lv-line:#b6c8c0}
+article.lv.lv-light[data-lv="7"]{--lv-bg:#fbf6e6;--lv-acc:#9a6b00}
+
+/* componentes em fundo escuro */
+article.lv.lv-dark button,article.lv.lv-dark input,article.lv.lv-dark textarea,article.lv.lv-dark select{background:var(--lv-card);color:var(--lv-fg);border-color:var(--lv-line)}
+article.lv.lv-dark .go,article.lv.lv-dark #levels button.active{background:var(--lv-acc);color:#fff;border-color:transparent}
+article.lv.lv-dark[data-lv="7"] .go,article.lv.lv-dark[data-lv="7"] #levels button.active{color:#1a1203}
+article.lv.lv-dark a{color:#9fd2ff}
+article.lv.lv-dark details details,article.lv.lv-dark .neutral{background:var(--lv-card)}
+article.lv.lv-dark details[open] summary{color:var(--lv-fg)}
+article.lv.lv-dark h3,article.lv.lv-dark b{color:inherit}
+article.lv.lv-dark .orbTile{background:#eef3f6;color:#1b2a33;border-radius:8px}
+article.lv.lv-dark button[style*="background"]{color:#10202a}
+article.lv.lv-dark .pair .drop{border-color:var(--lv-line)}
+article.lv.lv-dark .drop b{color:#9ff0c8}
+/* feedback verde/vermelho com contraste AA em fundo escuro */
+article.lv.lv-dark .option.right,article.lv.lv-dark .option.right:disabled{background:#0f3d28;border:2px solid #3ecf7f;color:#d6fbe4}
+article.lv.lv-dark .option.miss,article.lv.lv-dark .option.miss:disabled{background:#4a1820;border:2px solid #ff6b78;color:#ffe1e4}
+article.lv.lv-dark .option:disabled:not(.miss):not(.right){color:var(--lv-muted)}
+article.lv.lv-dark .reason:not(:empty){background:#3b3115;color:#ffeec2}
+article.lv.lv-dark .reason.good:not(:empty){background:#103522;color:#d6fbe4}
+
+/* preferências */
+.uiTheme{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 8px}
+.uiTheme button{min-height:34px;padding:5px 10px;font-size:13px;border-radius:20px}
+article.lv .uiTheme button[aria-pressed="true"],article.lv.lv-dark .uiTheme button[aria-pressed="true"]{background:var(--lv-acc,#10594d);color:#fff;border-color:transparent}
+article.lv[data-lv="7"]:not(.lv-light) .uiTheme button[aria-pressed="true"]{color:#1a1203}
+.lvSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* transições entre níveis */
+article.lv #game>.box.lv-in{animation:lvIn .32s ease both}
+@keyframes lvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Boss */
+article.lv.lv-boss:not(.lv-light){background:radial-gradient(120% 90% at 50% 0%,#14203a 0%,#070b14 60%) ;box-shadow:0 0 0 1px #e3b23c55,0 0 28px #e3b23c1f}
+article.lv.lv-boss #game>.box{border-left-color:#e3b23c!important;box-shadow:inset 0 0 0 1px #e3b23c55;position:relative}
+article.lv.lv-boss:not(.lv-light) #game>.box{background:#0d1424!important;box-shadow:inset 0 0 0 1px #e3b23c66,0 0 18px #e3b23c26}
+.bossBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.bossBar span{font-weight:800;letter-spacing:.04em;color:#e3b23c}
+article.lv-light .bossBar span{color:#8a5f00}
+.bossBar .hp{flex:1;min-width:140px;height:14px;border-radius:8px;background:#ffffff1a;border:1px solid #e3b23c88;overflow:hidden}
+article.lv-light .bossBar .hp{background:#0000000f}
+.bossBar .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b8410e,#e3b23c);transition:width .5s ease}
+.bossBar b{min-width:44px;text-align:right}
+.bossWin{margin-top:14px;padding:18px;border-radius:14px;text-align:center;background:linear-gradient(180deg,#2a2006,#120d02);color:#fbe7a6;border:1px solid #e3b23c;position:relative;overflow:hidden}
+article.lv-light .bossWin{background:#fff6d8;color:#4a3300}
+.bossWin .trophy{font-size:52px;display:block;animation:winPop .7s cubic-bezier(.2,1.4,.4,1) both}
+.bossWin h3{margin:6px 0;color:inherit}
+.bossWin .row{justify-content:center}
+.bossWin i.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f3c94f;opacity:0;animation:spark 1.2s ease-out forwards}
+@keyframes winPop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+
+#levels .lvJump{border-bottom:5px solid transparent!important;font-size:14px}
+#levels button[hidden]{display:none}
+/* telemóveis e tablets */
+@media(max-width:600px){article.lv #levels{gap:5px}article.lv #levels button{flex:1 1 calc(25% - 5px);padding:8px 0}.uiTheme{justify-content:stretch}.uiTheme button{flex:1}.bossBar .hp{min-width:100%;order:3}}
+/* acessibilidade: menos movimento */
+@media(prefers-reduced-motion:reduce){article.lv,article.lv *{transition:none!important;animation:none!important}.bossWin i.spark{display:none}}
+@media(forced-colors:active){.bossBar .hp i{background:Highlight}}
+/* ===== fim UI-NIVEIS ===== */

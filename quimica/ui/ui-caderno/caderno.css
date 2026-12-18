@@ -31,4 +31,9 @@
 .scratch.nb2 .nbSave button{flex:1 1 150px}
 .scratch.nb2 .nbNote{opacity:.85}
 @media(max-width:550px){.scratch.nb2 .sheetWrap{height:60vh;padding:6px}.scratch.nb2 .nbPage .nbChap{font-size:0;padding:4px 7px}.scratch.nb2 .nbPage .nbChap::before{content:"📑";font-size:16px}}
+.scratch.nb2 .nbSizes{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border:1px solid #cbbb99;border-radius:10px;background:#fffcf4}
+.scratch.nb2 .nbSizes button{min-height:36px;min-width:34px;padding:0;display:grid;place-items:center;border:0;background:none}
+.scratch.nb2 .nbSizes i{display:block;border-radius:50%;background:#3d3220}
+.scratch.nb2 .nbSizes button[aria-pressed=true]{background:#514533;border-radius:8px}
+.scratch.nb2 .nbSizes button[aria-pressed=true] i{background:#fff}
 /* ===== fim UI-CADERNO ===== */
