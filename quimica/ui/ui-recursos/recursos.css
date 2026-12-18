@@ -1,0 +1,9 @@
+/* UI-RECURSOS */
+.uiR h2{margin-bottom:.3rem}
+.uiR h3{font-size:1rem;margin:.9rem 0 .3rem}
+.uiR ul{margin:.2rem 0 .4rem;padding-left:1.2rem}
+.uiR li{margin:.35rem 0;line-height:1.35}
+.uiR li a{font-weight:600}
+.uiRtyp{color:var(--muted,#667);font-size:.85em}
+.uiRres{border-left:4px solid #e0a100}
+.uiRlab{border-left:4px solid #2f9e6a}
