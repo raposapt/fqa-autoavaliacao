@@ -1,9 +1,20 @@
-/* ===== UI-CADERNO · caderno e calculadora redimensionáveis + ecrã inteiro (Claude, 2026-12-18) ===== */
+/* ===== UI-CADERNO · painéis redimensionáveis + caderno digital com páginas (Claude, 2026-12-18) ===== */
 @media(min-width:741px){.qPanel{resize:both;min-width:340px;min-height:220px}}
 .qPanel .handle .uiFull{margin-left:auto;margin-right:4px}
 .qPanel .handle{display:flex;align-items:center;gap:4px}
 .qPanel.uiMax{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0;resize:none}
-.qPanel.uiMax .scratch canvas{width:min(100%,calc((100dvh - 170px)*1440/864));margin:0 auto}
 .qPanel .resizeHint{font-size:12px;opacity:.7;text-align:right;margin:2px 4px 0}
 @media(max-width:740px){.qPanel .resizeHint{display:none}}
+/* caderno com páginas */
+.scratch.nb2 .nbRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0}
+.scratch.nb2 .nbPages{justify-content:center}
+.scratch.nb2 .nbNum,.scratch.nb2 .nbZ{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.scratch.nb2 .nbZ{min-width:3.6em}
+.scratch.nb2 .sheetWrap{height:min(62vh,640px);max-height:none;background:#d9cfb8;padding:0}
+.qPanel.uiMax .scratch.nb2 .sheetWrap{height:calc(100dvh - 250px)}
+.scratch.nb2 .sheetWrap canvas{display:block;max-width:none;width:100%;height:auto;margin:0 auto;box-shadow:0 2px 10px #0003;touch-action:none}
+.scratch.nb2 .nbSave button{flex:1 1 220px}
+.scratch.nb2 .nbNote{opacity:.8}
+.scratch.nb2 [data-a="del"]{margin-left:auto}
+@media(max-width:550px){.scratch.nb2 .sheetWrap{height:58vh}.scratch.nb2 [data-a="del"]{margin-left:0}}
 /* ===== fim UI-CADERNO ===== */
