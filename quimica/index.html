@@ -13,6 +13,7 @@ body{background:var(--bg,#f4f6fb)}#units{display:grid;grid-template-columns:repe
 .scratch .swatch:hover:before{transform:scale(1.06)}
 .qDock{position:fixed;right:9px;top:44%;z-index:99;display:grid;gap:7px}.qDock button{width:48px;height:48px;padding:0;border-radius:15px;font-size:23px;background:#fff9e9;box-shadow:0 3px 12px #20364222;border:1px solid #c7b992}.qDock button[aria-expanded=true]{outline:3px solid var(--tone)}.qPanel{position:fixed;max-height:90dvh;overflow:auto;bottom:6vh;right:68px;width:min(760px,calc(100vw - 80px));border-radius:16px;background:#fff9ed;color:#173848;box-shadow:0 12px 50px #12233444;border:1px solid #b6beba;overscroll-behavior:contain}.qPanel[hidden]{display:none}.handle{padding:5px 10px 5px 14px;display:flex;align-items:center;justify-content:space-between;background:var(--tone);color:white;cursor:move;touch-action:none;user-select:none;position:sticky;top:0;z-index:2}.handle button{background:#ffffff24;color:white;min-height:36px;width:42px;padding:0;font-size:24px}.qPanel .scratch{margin:0;border:0}.qPanel summary{display:none}.calcPane{width:min(340px,96vw);bottom:10vh;background:#f1f5f7}.calcPane .inner{padding:10px}.calcPane input,.calcPane output{display:block;text-align:right;font-size:18px;padding:9px;width:100%;font-variant-numeric:tabular-nums}.calcPane output{font-size:22px;font-weight:700;overflow-wrap:anywhere}.calcPane small{font-size:12px;line-height:1.25;display:block;margin-top:8px}.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.keys button{min-height:38px;padding:5px 0;font-size:15px;background:#fff;color:#123143;border-radius:9px}.keys button:nth-child(-n+15),.keys button:nth-child(5n+4),.keys button:nth-child(5n){background:#dde9ef}.keys button:last-child{background:var(--tone);color:white}.keys button:active{background:#f9dd8c;color:#123143}@media(max-width:1180px){.qDock{top:auto;bottom:max(9px,env(safe-area-inset-bottom));display:flex}.qPanel{bottom:69px;right:8px;max-height:calc(100dvh - 82px);max-width:calc(100vw - 16px)}.bookPane{width:min(760px,calc(100vw - 16px))}footer{padding-bottom:75px}}
 #domains{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#domains>div{background:#ffffffd9;border:1px solid #20354a1c;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px;--ink:#23506c}#domains>div+div{--ink:#883755}#domains strong{color:var(--ink)}.charge{display:flex;align-items:center;color:var(--ink);gap:8px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}.charge i{display:block;position:relative;flex:1;min-width:28px;border:1.5px solid currentColor;padding:2px;height:13px;border-radius:4px}.charge i:after{content:"";position:absolute;right:-4px;top:2px;height:6px;width:2.5px;background:currentColor;border-radius:0 2px 2px 0}.charge em{display:block;border-radius:1px;background:currentColor;height:100%;transition:width .25s}.charge b{font-size:12px}#units .charge{margin-top:7px}#domains .charge{min-width:100px}.lessonMeter{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;color:white}.lessonMeter .track{height:10px;border-radius:6px;background:#ffffff40;flex:1;overflow:hidden}.track i{display:block;background:#d6fa89;height:100%;border-radius:6px}.lessonMeter b{color:#d6fa89}.lessonMeter span:last-child{font-size:14px}#menu .checked:not(.active){border-color:var(--tone);color:var(--tone);background:var(--bg)}@media(max-width:850px){#domains>div{display:grid;grid-template-rows:1fr auto;font-size:12px;padding:8px}#domains .charge{min-width:0}.lessonMeter{gap:7px;font-size:13px}.lessonMeter span:last-child{font-size:12px}}@media(max-width:420px){.charge b{font-size:11px}#units .charge i{min-width:18px}.lessonMeter{gap:5px}}
+.group select[hidden],.qPick .qList[hidden]{display:none!important}.group{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.qPick{position:relative;min-width:0}.qPick button{width:100%;display:flex;align-items:center;text-align:left;gap:8px;font-size:15px;line-height:1.28;font-weight:500;min-height:48px;padding:10px 12px;color:#193448;background:white}.qPick .qName{flex:1;min-width:0;overflow-wrap:anywhere}.qHead .qName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qPick .qHead[aria-expanded=true]{border-color:var(--tone);box-shadow:0 0 0 2px var(--tone)}.qPower{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:none}.qPower b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.qPower i{display:block;width:clamp(46px,6vw,78px);height:12px;background:#edf0f2;border-radius:4px;box-shadow:inset 0 0 0 1px #b5c3c9;overflow:hidden}.qPower em{display:block;height:100%;min-width:3px;background:var(--power)}.qList{position:absolute;top:calc(100% + 6px);left:0;right:0;overflow:auto;overscroll-behavior:contain;z-index:110;background:white;border-radius:13px;border:1px solid #becbd4;box-shadow:0 10px 30px #172a4033;padding:4px}.qList button{border:0;border-radius:8px}.qList button[aria-current=true]{background:var(--bg);color:var(--tone);font-weight:700}.qList button:hover,.qList button:focus-visible{background:#e8f0f3;outline-offset:-3px}@media(max-width:850px){.group{grid-template-columns:minmax(0,1fr)}.qPick button{font-size:14px;padding:9px}.qHead .qName{white-space:normal}}
 </style><main><div class="top"><b>⚛ &nbsp; QUÍMICA &nbsp; / &nbsp; 10.º</b><div class="row"><button onclick="overview()">📊 O meu percurso</button><button onclick="files()">⇅ Progresso</button></div></div><div id="notify" role="status"></div>
 <div id="domains"></div><div id="units"></div><div class="group"><select id="unit" aria-label="Subdomínio"></select><select id="lesson" aria-label="Aula"></select></div>
 <header><small id="meta"></small><h1 id="title"></h1><div id="info"></div></header>
@@ -152,7 +153,44 @@ function progressOf(indexes){
 function charge(r){
  return '<span class="charge" title="'+r.n+' de '+r.total+' etapas"><i aria-hidden="true"><em style="width:'+r.pc+'%"></em></i><b>'+r.pc+'%</b></span>'
 }
-function refreshPath(){
+function drawMenus(){
+ if(!unit.options||!lesson.options)return;
+ for(const sel of [unit,lesson]){
+ const group=sel===unit,id=sel.id+'Picker';
+ let wrap=el(id);
+ if(!wrap){
+ wrap=document.createElement('div');wrap.className='qPick';wrap.id=id;sel.hidden=true;sel.after(wrap);
+ wrap.innerHTML='<button class="qHead" type="button" aria-expanded="false" aria-controls="'+id+'List"></button><div class="qList" id="'+id+'List" hidden></div>';
+ let head=wrap.firstChild,list=wrap.lastChild;
+ const close=()=>{head.setAttribute('aria-expanded','false');list.hidden=true};
+ const open=()=>{document.querySelectorAll('.qPick').forEach(w=>{if(w!==wrap)w.closeMenu()});list.hidden=false;head.setAttribute('aria-expanded','true');list.style.maxHeight=Math.max(130,Math.min(390,window.innerHeight-head.getBoundingClientRect().bottom-14))+'px';const current=list.querySelector('[aria-current=true]');if(current)list.scrollTop=Math.max(0,current.offsetTop-list.clientHeight/2)};
+ wrap.closeMenu=close;head.onclick=()=>list.hidden?open():close();
+ document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()});
+ wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+ wrap.onkeydown=e=>{if(e.key==='Escape'){close();head.focus();return}
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();
+ if(list.hidden)open();let a=[...list.children],j=a.indexOf(document.activeElement);
+ let at=e.key==='Home'?0:e.key==='End'?a.length-1:j<0?sel.selectedIndex:(j+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[at]?.focus()};
+ list.onclick=e=>{let b=e.target.closest('button');if(!b)return;close();sel.value=b.dataset.id;sel.onchange();head.focus({preventScroll:true})}
+ }
+ const head=wrap.firstChild,list=wrap.lastChild;
+ let arr=[...sel.options].map(o=>{
+ const i=+o.value,v=db[i],label=group?(i?topics[i]:'Diagnóstico e testes'):v.code+' · '+v.title;
+ const rows=group?(i?ids.filter(j=>db[j].g===i):db.map((v,j)=>v.ch.length?-1:j).filter(j=>j>=0)):[i];
+ const pc=(group?i:v.ch.length)?progressOf(rows).pc:Math.floor(100*rows.flatMap(j=>db[j].items).filter(q=>person.train[q.uid]).length/rows.flatMap(j=>db[j].items).length);
+ const color=pc<25?'#d64445':pc<50?'#e57c19':pc<75?'#e6b615':'#199855';
+ return {id:i,label,html:'<span class="qName">'+esc(label)+'</span><span class="qPower"><b>'+pc+'%</b><i style="--power:'+color+'"><em style="width:'+pc+'%"></em></i></span>'}
+ });
+ const current=arr[sel.selectedIndex];if(!current)continue;
+ head.innerHTML=current.html+'<span aria-hidden="true">⌄</span>';head.title=current.label;
+ head.setAttribute('aria-label',sel.getAttribute('aria-label')+' · '+current.label+' · '+head.querySelector('b').textContent);
+ const old=list.contains(document.activeElement)?document.activeElement.dataset.id:null;
+ list.innerHTML=arr.map(r=>'<button type="button" data-id="'+r.id+'" aria-current="'+(r.id===current.id)+'">'+r.html+'</button>').join('');
+ if(old!=null)list.querySelector('[data-id="'+old+'"]')?.focus({preventScroll:true})
+ }}
+
+
+function refreshPath(){drawMenus();
  let v=l(),g=v.g,review=!v.ch.length,groups=palette.map((_,j)=>progressOf(ids.filter(i=>db[i].g===j+1)));
  el('domains').innerHTML=['Elementos químicos e sua organização','Propriedades e transformações da matéria'].map((name,j)=>'<div><strong>'+(j+1)+'. '+name+'</strong>'+lessonBar(ids.filter(i=>Math.ceil(db[i].g/3)===j+1))+'</div>').join('');
  el('units').innerHTML=palette.map(([title,color,bg],j)=>'<button class="'+(g===j+1&&!review?'chosen':'')+'" style="--ink:'+color+';--pale:'+bg+'" onclick="unit.value='+(j+1)+';select()"><strong>'+topics[j+1].slice(0,3)+'</strong> <span>'+title+'</span>'+lessonBar(ids.filter(i=>db[i].g===j+1))+'</button>').join('');
