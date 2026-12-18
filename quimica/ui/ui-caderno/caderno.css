@@ -1,0 +1,9 @@
+/* ===== UI-CADERNO · caderno e calculadora redimensionáveis + ecrã inteiro (Claude, 2026-12-18) ===== */
+@media(min-width:741px){.qPanel{resize:both;min-width:340px;min-height:220px}}
+.qPanel .handle .uiFull{margin-left:auto;margin-right:4px}
+.qPanel .handle{display:flex;align-items:center;gap:4px}
+.qPanel.uiMax{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0;resize:none}
+.qPanel.uiMax .scratch canvas{width:min(100%,calc((100dvh - 170px)*1440/864));margin:0 auto}
+.qPanel .resizeHint{font-size:12px;opacity:.7;text-align:right;margin:2px 4px 0}
+@media(max-width:740px){.qPanel .resizeHint{display:none}}
+/* ===== fim UI-CADERNO ===== */

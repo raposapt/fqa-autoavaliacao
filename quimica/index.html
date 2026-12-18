@@ -26,7 +26,20 @@ body{background:var(--bg,#f4f6fb)}#units{display:grid;grid-template-columns:repe
  #flash .flashNav button:last-child{grid-column:1/-1}
  #flash{scroll-margin-bottom:78px;padding-bottom:8px}
 }
+.scratch .sheetWrap{overflow:auto;max-height:min(70vh,620px);border-radius:5px;box-shadow:0 0 0 1px #ddc492;overscroll-behavior:contain}.scratch .sheetWrap{scrollbar-width:auto;scrollbar-color:#b79a62 #f3e6c6}.scratch .sheetWrap::-webkit-scrollbar{width:14px;height:14px}.scratch .sheetWrap::-webkit-scrollbar-thumb{background:#b79a62;border-radius:7px;border:3px solid #f3e6c6}.scratch .sheetWrap::-webkit-scrollbar-track{background:#f3e6c6}.scratch .sheetWrap canvas{box-shadow:none;max-width:none}.scratch .sheetTools{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.scratch .sheetTools button{flex:auto}.qPanel.uiMax .scratch .sheetWrap{max-height:calc(100dvh - 190px)}
 </style>
+<!-- UI-CADERNO:CSS --><style id="ui-caderno-css">
+/* ===== UI-CADERNO · caderno e calculadora redimensionáveis + ecrã inteiro (Claude, 2026-12-18) ===== */
+@media(min-width:741px){.qPanel{resize:both;min-width:340px;min-height:220px}}
+.qPanel .handle .uiFull{margin-left:auto;margin-right:4px}
+.qPanel .handle{display:flex;align-items:center;gap:4px}
+.qPanel.uiMax{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0;resize:none}
+.qPanel.uiMax .scratch canvas{width:min(100%,calc((100dvh - 170px)*1440/864));margin:0 auto}
+.qPanel .resizeHint{font-size:12px;opacity:.7;text-align:right;margin:2px 4px 0}
+@media(max-width:740px){.qPanel .resizeHint{display:none}}
+/* ===== fim UI-CADERNO ===== */
+</style><!-- /UI-CADERNO:CSS -->
+
 <!-- UI-TOPO:CSS --><style id="ui-topo-css">
 /* ===== UI-TOPO · caixas dos subdomínios com nome completo e barra de cor; sem a lista de subdomínios (Claude, 2026-12-18) ===== */
 #unitPicker{display:none!important}
@@ -484,16 +497,16 @@ const pages=new Map(),pens=[['Azul','#153c75'],['Vermelho','#b32c30'],['Verde','
 function notebook(host){
  const id=l().code;
  if(!pages.has(id))pages.set(id,{lines:[],redo:[],paper:'Quadriculado',open:false});
- const pg=pages.get(id),pad=document.createElement('details');
+ const pg=pages.get(id);pg.w??=1440;pg.h??=864;const pad=document.createElement('details');
  pad.className='scratch';pad.open=true;
- pad.innerHTML='<summary>✎ &nbsp; Caderno de rascunho</summary><div class="tools"><select aria-label="Tipo de papel"><option>Quadriculado</option><option>Pautado</option><option>Liso</option><option>Orbitais</option></select><span class="inks" role="group" aria-label="Cor da caneta">'+pens.map(([name,color],i)=>'<button type="button" class="swatch" aria-label="'+name+'" title="'+name+'" style="--pen:'+color+'"></button>').join('')+'</span>'+['Borracha','↶ Desfazer','↷ Refazer','Limpar','Guardar PNG'].map((s,i)=>'<button type="button" data-n="'+i+'">'+s+'</button>').join('')+'</div><canvas width="1440" height="864" aria-label="Desenha com o dedo, rato ou caneta"></canvas><small>Uma folha por aula. Guarda a imagem antes de recarregar ou fechar. O desenho fica só neste separador.</small>';
+ pad.innerHTML='<summary>✎ &nbsp; Caderno de rascunho</summary><div class="tools"><select aria-label="Tipo de papel"><option>Quadriculado</option><option>Pautado</option><option>Liso</option><option>Orbitais</option></select><span class="inks" role="group" aria-label="Cor da caneta">'+pens.map(([name,color],i)=>'<button type="button" class="swatch" aria-label="'+name+'" title="'+name+'" style="--pen:'+color+'"></button>').join('')+'</span>'+['Borracha','↶ Desfazer','↷ Refazer','Limpar','Guardar PNG'].map((s,i)=>'<button type="button" data-n="'+i+'">'+s+'</button>').join('')+'</div><div class="sheetWrap"><canvas width="'+pg.w+'" height="'+pg.h+'" aria-label="Desenha com o dedo, rato ou caneta"></canvas></div><div class="sheetTools"><button type="button" data-g="w">➕ Folha mais larga →</button><button type="button" data-g="h">➕ Folha mais alta ↓</button><button type="button" data-g="m" aria-pressed="false">✋ Mover</button></div><small>Uma folha por aula. Guarda a imagem antes de recarregar ou fechar. O desenho fica só neste separador.</small>';
  host.append(pad);let c=pad.querySelector('canvas'),ctx=c.getContext('2d'),sel=pad.querySelector('select'),bs=pad.querySelectorAll('button'),ink=document.createElement('canvas'),tool=0,active=null;
  ink.width=c.width;ink.height=c.height;let pen=ink.getContext('2d');sel.value=pg.paper;
  function paint(){
- ctx.fillStyle='#fff4d8';ctx.fillRect(0,0,1440,864);
+ ctx.fillStyle='#fff4d8';ctx.fillRect(0,0,pg.w,pg.h);
  ctx.strokeStyle='#e2d6b8';ctx.lineWidth=1.6;ctx.beginPath();
- if(pg.paper==='Quadriculado')for(let x=0;x<1440;x+=48){ctx.moveTo(x,0);ctx.lineTo(x,864)}
- if(pg.paper==='Quadriculado'||pg.paper==='Pautado')for(let y=0;y<864;y+=pg.paper==='Pautado'?72:48){ctx.moveTo(0,y);ctx.lineTo(1440,y)}
+ if(pg.paper==='Quadriculado')for(let x=0;x<pg.w;x+=48){ctx.moveTo(x,0);ctx.lineTo(x,pg.h)}
+ if(pg.paper==='Quadriculado'||pg.paper==='Pautado')for(let y=0;y<pg.h;y+=pg.paper==='Pautado'?72:48){ctx.moveTo(0,y);ctx.lineTo(pg.w,y)}
  ctx.stroke();
  if(pg.paper==='Orbitais'){
  ctx.strokeStyle='#806f50';ctx.fillStyle='#56442f';ctx.lineWidth=3;ctx.font='bold 46px Georgia';
@@ -504,7 +517,7 @@ function notebook(host){
  function stroke(v,j){
  let [x,y]=v.pts[j],last=v.pts[j-1]||[x+.01,y];pen.globalCompositeOperation=v.tool===6?'destination-out':'source-over';pen.lineCap='round';pen.lineWidth=v.tool===6?52:6;pen.strokeStyle=pens[v.tool]?.[1]||'#153c75';pen.beginPath();pen.moveTo(...last);pen.lineTo(x,y);pen.stroke()
  }
- function redraw(){pen.clearRect(0,0,1440,864);for(let v of pg.lines){if(v.clear)pen.clearRect(0,0,1440,864);else v.pts.forEach((_,j)=>stroke(v,j))}paint()}
+ function redraw(){pen.clearRect(0,0,pg.w,pg.h);for(let v of pg.lines){if(v.clear)pen.clearRect(0,0,pg.w,pg.h);else v.pts.forEach((_,j)=>stroke(v,j))}paint()}
  function pick(i){pg.pen=tool=i;for(let n=0;n<7;n++)bs[n].setAttribute('aria-pressed',String(n===tool));c.style.cursor=i===6?'cell':'crosshair'}
  bs.forEach((b,i)=>b.onclick=()=>{
  if(i<7)return pick(i);i-=4;
@@ -512,10 +525,13 @@ function notebook(host){
  if(i===4&&pg.redo.length)pg.lines.push(pg.redo.pop());
  if(i===5){pg.lines.push({clear:true});pg.redo=[]}
  if(i===6){let a=document.createElement('a');a.download='Quimica-'+id+'.png';a.href=c.toDataURL();a.click()}redraw()});
- function draw(e){if(e.pointerId!==active)return;let r=c.getBoundingClientRect(),v=pg.lines.at(-1);v.pts.push([(e.clientX-r.left)*1440/r.width,(e.clientY-r.top)*864/r.height]);stroke(v,v.pts.length-1);paint()}
- c.onpointerdown=e=>{if(active!==null||e.button!==0)return;e.preventDefault();c.setPointerCapture(e.pointerId);active=e.pointerId;pg.lines.push({tool,pts:[]});pg.redo=[];draw(e)};
+ function draw(e){if(e.pointerId!==active)return;let r=c.getBoundingClientRect(),v=pg.lines.at(-1);v.pts.push([(e.clientX-r.left)*pg.w/r.width,(e.clientY-r.top)*pg.h/r.height]);stroke(v,v.pts.length-1);paint()}
+ c.onpointerdown=e=>{if(moving)return;if(active!==null||e.button!==0)return;e.preventDefault();c.setPointerCapture(e.pointerId);active=e.pointerId;pg.lines.push({tool,pts:[]});pg.redo=[];draw(e)};
  c.onpointermove=draw;c.onlostpointercapture=c.onpointerup=c.onpointercancel=e=>{if(e.pointerId===active)active=null};
- sel.onchange=()=>{pg.paper=sel.value;paint()};pad.ontoggle=()=>{pg.open=pad.open;redraw()};pick(pg.pen??0);redraw()
+ sel.onchange=()=>{pg.paper=sel.value;paint()};const wrap=pad.querySelector('.sheetWrap'),size=()=>{c.style.width=(pg.w/14.4)+'%'};let moving=false;
+ pad.querySelectorAll('.sheetTools button').forEach(x=>x.onclick=()=>{const g=x.dataset.g;if(g==='m'){moving=!moving;x.setAttribute('aria-pressed',String(moving));c.style.touchAction=moving?'auto':'none';c.style.cursor=moving?'grab':'crosshair';return}if(g==='w')pg.w=Math.min(pg.w+720,5760);else pg.h=Math.min(pg.h+432,3456);const sx=wrap.scrollLeft,sy=wrap.scrollTop;c.width=ink.width=pg.w;c.height=ink.height=pg.h;size();redraw();wrap.scrollLeft=g==='w'?wrap.scrollWidth:sx;wrap.scrollTop=g==='h'?wrap.scrollHeight:sy});
+ size();
+ pad.ontoggle=()=>{pg.open=pad.open;redraw()};pick(pg.pen??0);redraw()
 }
 
 function evaluateCalc(input,ans,deg){
@@ -915,4 +931,22 @@ desk();
 })();
 /* ===== fim UI-TOPO ===== */
 </script><!-- /UI-TOPO:JS -->
+
+<!-- UI-CADERNO:JS --><script id="ui-caderno-js">
+/* ===== UI-CADERNO · caderno e calculadora redimensionáveis + ecrã inteiro (Claude, 2026-12-18)
+   Em computador: puxar o canto inferior direito do painel para o aumentar na horizontal e na vertical.
+   Em qualquer ecrã: botão ⛶ para ocupar o ecrã inteiro (o caderno mantém a proporção da folha, por isso o desenho não se altera). */
+(function(){
+ if(window.__uiCaderno)return;window.__uiCaderno=true;
+ function setup(){document.querySelectorAll('.qPanel').forEach(p=>{const h=p.querySelector('.handle');if(!h||h.querySelector('.uiFull'))return;
+  const b=document.createElement('button');b.type='button';b.className='uiFull';b.textContent='⛶';b.title='Ecrã inteiro';b.setAttribute('aria-label','Ecrã inteiro');b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const on=!p.classList.contains('uiMax');p.classList.toggle('uiMax',on);b.setAttribute('aria-pressed',String(on));b.title=on?'Sair do ecrã inteiro':'Ecrã inteiro';b.textContent=on?'🗗':'⛶'};
+  h.insertBefore(b,h.lastElementChild);
+  const t=document.createElement('p');t.className='resizeHint';t.textContent='↘ Puxa o canto para aumentar';p.append(t);
+  // ao minimizar, sai do ecrã inteiro
+  h.lastElementChild.addEventListener('click',()=>{p.classList.remove('uiMax');b.setAttribute('aria-pressed','false');b.textContent='⛶'})})}
+ setup();
+})();
+/* ===== fim UI-CADERNO ===== */
+</script><!-- /UI-CADERNO:JS -->
 </html>
