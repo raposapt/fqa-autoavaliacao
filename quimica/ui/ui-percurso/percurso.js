@@ -1,6 +1,6 @@
 /* ===== UI-PERCURSO · cada aula em dois modos (Estudar / Praticar) + «Continuar» (Claude, 2026-12-18)
    Só muda a navegação: os mesmos separadores (openTab(m)) e os mesmos critérios (stepsOf). 
-   🏠 Aula (m=0, Objectivos) · 📖 Estudar: Resumo 1, Vídeos 2, Explorar 3, Memorizar 4 · 🎮 Praticar: Treino 5 (8 níveis; o antigo separador 7 abre o 5), Verifica 8, Exame 9 · 📚 Recursos: Manual 6, Dúvidas 10. */
+   🏠 Aula (m=0, Objectivos) · 📖 Estudar: Resumo 1, Vídeos 2, Explorar 3, Memorizar 4 · 🎮 Praticar: Treino 5 (8 níveis + exercícios da Aula Digital; o antigo separador 7 abre o 5), Verifica 8, Exame 9 · 📚 Recursos: Manual 6, Dúvidas 10. */
 (function(){
  if(window.__uiPercurso||typeof window.openTab!=='function')return;window.__uiPercurso=true;
  const E=[1,2,3,4],P=[5,8,9],R=[6,10],ORDER=[1,2,3,4,5,8,9,6,10];
@@ -10,7 +10,7 @@
  const nextStep=()=>{const s=steps();return ORDER.find(m=>!s[m])};
  let resOpen=false;
  const baseOpen=window.openTab;
- window.openTab=function(m){if(m===7)m=5;const r=baseOpen.call(this,m);try{if(l().ch.length){draw(m);if(m===0)start();else tail(m)}}catch(e){console.warn('UI-PERCURSO',e)}return r};
+ window.openTab=function(m){if(m===7)m=5;const r=baseOpen.call(this,m);try{if(l().ch.length){draw(m);if(m===0)start();else{if(m===5)aulaDigital();tail(m)}}}catch(e){console.warn('UI-PERCURSO',e)}return r};
  const baseRefresh=window.refreshPath;
  if(typeof baseRefresh==='function')window.refreshPath=function(){const r=baseRefresh.apply(this,arguments);try{if(l().ch.length&&typeof mode!=='undefined'&&document.getElementById('menu').classList.contains('uiP'))draw(mode)}catch(e){}return r};
  window.uiGo=m=>{openTab(m);const t=document.getElementById('menu');t&&t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
@@ -31,6 +31,16 @@
   const d=document.createElement('div');d.className='uiStart';
   d.innerHTML='<button type="button" class="go-big" onclick="uiContinue()">'+(n==null?'✓ Aula concluída · ver o mapa':!s.some((x,j)=>x&&j>0)?'▶ Começar':'▶ Continuar')+'<small>'+(n==null?'Podes repetir qualquer etapa':'Próximo: '+NAME[n].replace(/^\S+ /,''))+'</small></button>';
   box.append(d)} /* depois de «O que vais aprender»: primeiro lê-se, depois começa-se */
+ /* No Treino: exercícios interactivos da Aula Digital desta aula (os mesmos links de «Todos os recursos»). */
+ function aulaDigital(){const v=l(),html=v.ch.at(-1)&&v.ch.at(-1)[1];if(!html)return;const t=document.createElement('div');t.innerHTML=html;
+  const groups={'Actividades':[],'Quizzes':[],'Testes interactivos':[]};
+  t.querySelectorAll('li').forEach(li=>{const a=li.querySelector('a[href^="https://auladigital.leya.com/"]'),em=li.querySelector('em');if(!a||!em)return;const k=em.textContent;
+   const g=/Teste/i.test(k)?'Testes interactivos':/Quiz/i.test(k)?'Quizzes':/Actividade|Ficha/i.test(k)?'Actividades':null;if(!g)return;
+   const pg=(li.textContent.match(/p\.\s*\d+/)||[''])[0];groups[g].push('<li><a target="_blank" rel="noopener" href="'+a.href+'">'+a.textContent+'</a>'+(pg?' · '+pg:'')+'</li>')});
+  const n=Object.values(groups).reduce((x,y)=>x+y.length,0);if(!n)return;
+  const art=document.createElement('article');art.className='uiAD';
+  art.innerHTML='<h2>📱 Exercícios interactivos da Aula Digital</h2><p class="quiet">Do manual 10Q. Abrem com a tua conta da Aula Digital e não contam para o progresso aqui.</p>'+Object.entries(groups).filter(([,a])=>a.length).map(([g,a])=>'<h3>'+g+'</h3><ul>'+a.join('')+'</ul>').join('');
+  box.append(art)}
  function tail(m){const g=group(m);if(!g)return;const i=g.indexOf(m),nx=g[i+1],n=nextStep();
   const d=document.createElement('div');d.className='uiNext';
   let h='';if(nx!=null)h+='<button type="button" class="go" onclick="uiGo('+nx+')">Seguinte: '+NAME[nx]+' →</button>';

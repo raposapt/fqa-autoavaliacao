@@ -18,3 +18,6 @@
 ## v2 (2026-12-18, pedido do Ark)
 - Praticar = 🎮 Treino · 8 níveis, 📝 Verifica, 🎓 Exame (sem «Desafios»). O Treino só fica ✓ com os 4 níveis e o Boss (etapas 5 e 7 de stepsOf). openTab(7) abre o 5.
 - No início da aula, o botão grande fica **depois** de «O que vais aprender» («▶ Começar» na primeira vez, depois «▶ Continuar»). Retirados os dois cartões Estudar/Praticar (repetiam o menu).
+
+## v3 (2026-12-18, pedido do Ark)
+- No 🎮 Treino aparece «📱 Exercícios interactivos da Aula Digital»: Actividades, Quizzes e Testes interactivos desta aula (lidos dos mesmos links de «Todos os recursos», com a página do manual). Não contam para o progresso. Aulas sem esses recursos (1.1.10, 1.1.11, 2.3.06, 2.3.07) não mostram o cartão.

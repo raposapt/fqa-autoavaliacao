@@ -25,3 +25,5 @@
 .uiNext button{min-height:50px;font-weight:750}
 @media(max-width:600px){#menu.uiP .modes{grid-template-columns:auto 1fr 1fr auto}#menu.uiP .modes button{font-size:15px;padding:8px}#menu.uiP .steps2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#menu.uiP .steps2 button{flex:0 0 auto}.uiStart .two{grid-template-columns:1fr}.uiNext button{flex:1}}
 /* ===== fim UI-PERCURSO ===== */
+
+.uiAD h3{font-size:16px;margin:12px 0 4px}.uiAD ul{margin:0 0 6px;padding-left:20px}.uiAD li{margin:4px 0}

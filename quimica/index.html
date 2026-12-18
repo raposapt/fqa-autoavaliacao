@@ -28,6 +28,80 @@ body{background:var(--bg,#f4f6fb)}#units{display:grid;grid-template-columns:repe
 }
 .scratch .sheetWrap{overflow:auto;max-height:min(70vh,620px);border-radius:5px;box-shadow:0 0 0 1px #ddc492;overscroll-behavior:contain}.scratch .sheetWrap{scrollbar-width:auto;scrollbar-color:#b79a62 #f3e6c6}.scratch .sheetWrap::-webkit-scrollbar{width:14px;height:14px}.scratch .sheetWrap::-webkit-scrollbar-thumb{background:#b79a62;border-radius:7px;border:3px solid #f3e6c6}.scratch .sheetWrap::-webkit-scrollbar-track{background:#f3e6c6}.scratch .sheetWrap canvas{box-shadow:none;max-width:none}.scratch .sheetTools{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.scratch .sheetTools button{flex:auto}.qPanel.uiMax .scratch .sheetWrap{max-height:calc(100dvh - 190px)}
 </style>
+<!-- UI-PERCURSO:CSS --><style id="ui-percurso-css">
+/* ===== UI-PERCURSO · cada aula em dois modos (Estudar / Praticar) + Continuar (Claude, 2026-12-18) ===== */
+#menu.uiP{display:block;margin:12px 0}
+#menu.uiP .modes{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px}
+#menu.uiP .modes button{min-height:52px;font-size:16px;font-weight:750}
+#menu.uiP .modes button.on{background:var(--tone,#10594d);color:#fff;border-color:transparent}
+#menu.uiP .modes .home{padding:0 14px}
+#menu.uiP .modes .res[aria-expanded="true"]{outline:2px solid var(--tone,#10594d)}
+#menu.uiP .steps2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#menu.uiP .steps2 button{flex:1 1 0;min-height:40px;padding:6px 8px;font-size:14px;border-radius:20px;white-space:nowrap}
+#menu.uiP .steps2 button.cur{background:var(--tone,#10594d);color:#fff;border-color:transparent}
+#menu.uiP .steps2 button.ok:not(.cur){background:#e3f6e9;border-color:#2e9d4f;color:#0b4d2a}
+#menu.uiP .resList{display:flex;gap:6px;margin-top:8px}
+#menu.uiP .resList[hidden]{display:none}
+.uiStart{display:grid;gap:12px;margin:14px 0 4px}
+.uiStart .go-big{width:100%;min-height:62px;font-size:19px;font-weight:800;border-radius:16px;background:var(--tone,#10594d);color:#fff;border:0;box-shadow:0 6px 18px #0002}
+.uiStart .go-big small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.uiStart .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uiStart .card{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:16px;border:1px solid #20354a22;background:#fff;display:flex;flex-direction:column;gap:6px}
+.uiStart .card:focus-visible{outline:3px solid #d67e1b;outline-offset:2px}
+.uiStart .card b{font-size:18px}
+.uiStart .card span{font-size:14px;opacity:.85}
+.uiStart .card i{display:block;height:8px;border-radius:5px;background:#20354a1a;overflow:hidden}
+.uiStart .card i em{display:block;height:100%;background:var(--tone,#10594d)}
+.uiNext{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:14px 0 4px}
+.uiNext button{min-height:50px;font-weight:750}
+@media(max-width:600px){#menu.uiP .modes{grid-template-columns:auto 1fr 1fr auto}#menu.uiP .modes button{font-size:15px;padding:8px}#menu.uiP .steps2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#menu.uiP .steps2 button{flex:0 0 auto}.uiStart .two{grid-template-columns:1fr}.uiNext button{flex:1}}
+/* ===== fim UI-PERCURSO ===== */
+
+.uiAD h3{font-size:16px;margin:12px 0 4px}.uiAD ul{margin:0 0 6px;padding-left:20px}.uiAD li{margin:4px 0}
+</style><!-- /UI-PERCURSO:CSS -->
+
+<!-- UI-CADERNO:CSS --><style id="ui-caderno-css">
+/* ===== UI-CADERNO · painéis redimensionáveis + caderno digital com páginas (Claude, 2026-12-18) ===== */
+@media(min-width:741px){.qPanel{resize:both;min-width:340px;min-height:220px}}
+.qPanel .handle .uiFull{margin-left:auto;margin-right:4px}
+.qPanel .handle{display:flex;align-items:center;gap:4px}
+.qPanel.uiMax{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0;resize:none}
+.qPanel .resizeHint{font-size:12px;opacity:.7;text-align:right;margin:2px 4px 0}
+@media(max-width:740px){.qPanel .resizeHint{display:none}}
+/* caderno com páginas em scroll */
+.scratch.nb2 .nbRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0}
+.scratch.nb2 .nbIndex{flex:1 1 180px;min-width:0;max-width:340px}
+.scratch.nb2 .nbZoom{display:inline-flex;align-items:center;gap:3px}
+.scratch.nb2 .nbZ{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
+.scratch.nb2 .sheetWrap{height:min(64vh,680px);max-height:none;background:#d9cfb8;padding:8px;box-sizing:border-box;overflow:auto;position:relative}
+.qPanel.uiMax .scratch.nb2 .sheetWrap{height:calc(100dvh - 215px)}
+.scratch.nb2 .nbList{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:min-content}
+.scratch.nb2 .nbPage{flex:none;max-width:none}
+.scratch.nb2 .nbPage header{display:flex;align-items:center;gap:5px;margin:0 0 4px;padding:0;background:none;color:inherit;border-radius:0;box-shadow:none;min-height:0;position:static;overflow:visible}.scratch.nb2 .nbPage header::before,.scratch.nb2 .nbPage header::after{content:none;display:none}
+.scratch.nb2 .nbPage header .nbN{font-weight:700;color:#6b5a3a;min-width:1.6em;text-align:center}
+.scratch.nb2 .nbPage .nbTitle{flex:1;min-width:0;border:1px solid #cbbb99;border-radius:8px;background:#fffcf4;padding:6px 8px;font:inherit;color:#3d3220}
+.scratch.nb2 .nbPage .nbChap,.scratch.nb2 .nbPage .nbDel{min-height:34px;padding:4px 8px;font-size:13px}
+.scratch.nb2 .nbPage .nbDel.arm{background:#b32c30;color:#fff;border-color:#b32c30}
+.scratch.nb2 .nbPage.chap header{background:#1d5b5f;border-radius:10px;padding:4px}
+.scratch.nb2 .nbPage.chap header .nbN{color:#fff}
+.scratch.nb2 .nbPage.chap .nbTitle{font-weight:700;font-size:1.05em}
+.scratch.nb2 .nbPage.cur .nbSheet{outline:3px solid #b79a62}
+.scratch.nb2 .nbSheet{position:relative;background-size:100% 100%;background-color:#fff4d8;box-shadow:0 2px 10px #0003;border-radius:3px}
+.scratch.nb2 .nbSheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0;box-shadow:none;touch-action:none}
+.scratch.nb2 .sheetWrap.moving canvas{cursor:grab}
+.scratch.nb2 .nbAdd{display:block;margin:14px auto 6px;padding:12px;border:2px dashed #b79a62;background:#fff8e6;font-weight:700}
+.scratch.nb2 .nbSave span{font-weight:700;color:#6b5a3a;margin-right:2px}
+.scratch.nb2 .nbSave button{flex:1 1 150px}
+.scratch.nb2 .nbNote{opacity:.85}
+@media(max-width:550px){.scratch.nb2 .sheetWrap{height:60vh;padding:6px}.scratch.nb2 .nbPage .nbChap{font-size:0;padding:4px 7px}.scratch.nb2 .nbPage .nbChap::before{content:"📑";font-size:16px}}
+.scratch.nb2 .nbSizes{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border:1px solid #cbbb99;border-radius:10px;background:#fffcf4}
+.scratch.nb2 .nbSizes button{min-height:36px;min-width:34px;padding:0;display:grid;place-items:center;border:0;background:none}
+.scratch.nb2 .nbSizes i{display:block;border-radius:50%;background:#3d3220}
+.scratch.nb2 .nbSizes button[aria-pressed=true]{background:#514533;border-radius:8px}
+.scratch.nb2 .nbSizes button[aria-pressed=true] i{background:#fff}
+/* ===== fim UI-CADERNO ===== */
+</style><!-- /UI-CADERNO:CSS -->
+
 <!-- UI-NIVEIS:CSS --><style id="ui-niveis-css">
 /* ===== UI-NIVEIS · escurecimento progressivo, Boss, preferências (Claude, 2026-12-18) ===== */
 article.lv{--lv-bg:#fff;--lv-card:#fff;--lv-fg:#1b2a33;--lv-muted:#4b6564;--lv-line:#b6c8c0;--lv-acc:#66727e;
@@ -112,77 +186,7 @@ article.lv-light .bossWin{background:#fff6d8;color:#4a3300}
 /* ===== fim UI-NIVEIS ===== */
 </style><!-- /UI-NIVEIS:CSS -->
 
-<!-- UI-PERCURSO:CSS --><style id="ui-percurso-css">
-/* ===== UI-PERCURSO · cada aula em dois modos (Estudar / Praticar) + Continuar (Claude, 2026-12-18) ===== */
-#menu.uiP{display:block;margin:12px 0}
-#menu.uiP .modes{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px}
-#menu.uiP .modes button{min-height:52px;font-size:16px;font-weight:750}
-#menu.uiP .modes button.on{background:var(--tone,#10594d);color:#fff;border-color:transparent}
-#menu.uiP .modes .home{padding:0 14px}
-#menu.uiP .modes .res[aria-expanded="true"]{outline:2px solid var(--tone,#10594d)}
-#menu.uiP .steps2{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-#menu.uiP .steps2 button{flex:1 1 0;min-height:40px;padding:6px 8px;font-size:14px;border-radius:20px;white-space:nowrap}
-#menu.uiP .steps2 button.cur{background:var(--tone,#10594d);color:#fff;border-color:transparent}
-#menu.uiP .steps2 button.ok:not(.cur){background:#e3f6e9;border-color:#2e9d4f;color:#0b4d2a}
-#menu.uiP .resList{display:flex;gap:6px;margin-top:8px}
-#menu.uiP .resList[hidden]{display:none}
-.uiStart{display:grid;gap:12px;margin:14px 0 4px}
-.uiStart .go-big{width:100%;min-height:62px;font-size:19px;font-weight:800;border-radius:16px;background:var(--tone,#10594d);color:#fff;border:0;box-shadow:0 6px 18px #0002}
-.uiStart .go-big small{display:block;font-size:13px;font-weight:600;opacity:.9}
-.uiStart .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.uiStart .card{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:16px;border:1px solid #20354a22;background:#fff;display:flex;flex-direction:column;gap:6px}
-.uiStart .card:focus-visible{outline:3px solid #d67e1b;outline-offset:2px}
-.uiStart .card b{font-size:18px}
-.uiStart .card span{font-size:14px;opacity:.85}
-.uiStart .card i{display:block;height:8px;border-radius:5px;background:#20354a1a;overflow:hidden}
-.uiStart .card i em{display:block;height:100%;background:var(--tone,#10594d)}
-.uiNext{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:14px 0 4px}
-.uiNext button{min-height:50px;font-weight:750}
-@media(max-width:600px){#menu.uiP .modes{grid-template-columns:auto 1fr 1fr auto}#menu.uiP .modes button{font-size:15px;padding:8px}#menu.uiP .steps2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#menu.uiP .steps2 button{flex:0 0 auto}.uiStart .two{grid-template-columns:1fr}.uiNext button{flex:1}}
-/* ===== fim UI-PERCURSO ===== */
-</style><!-- /UI-PERCURSO:CSS -->
 
-<!-- UI-CADERNO:CSS --><style id="ui-caderno-css">
-/* ===== UI-CADERNO · painéis redimensionáveis + caderno digital com páginas (Claude, 2026-12-18) ===== */
-@media(min-width:741px){.qPanel{resize:both;min-width:340px;min-height:220px}}
-.qPanel .handle .uiFull{margin-left:auto;margin-right:4px}
-.qPanel .handle{display:flex;align-items:center;gap:4px}
-.qPanel.uiMax{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0;resize:none}
-.qPanel .resizeHint{font-size:12px;opacity:.7;text-align:right;margin:2px 4px 0}
-@media(max-width:740px){.qPanel .resizeHint{display:none}}
-/* caderno com páginas em scroll */
-.scratch.nb2 .nbRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0}
-.scratch.nb2 .nbIndex{flex:1 1 180px;min-width:0;max-width:340px}
-.scratch.nb2 .nbZoom{display:inline-flex;align-items:center;gap:3px}
-.scratch.nb2 .nbZ{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
-.scratch.nb2 .sheetWrap{height:min(64vh,680px);max-height:none;background:#d9cfb8;padding:8px;box-sizing:border-box;overflow:auto;position:relative}
-.qPanel.uiMax .scratch.nb2 .sheetWrap{height:calc(100dvh - 215px)}
-.scratch.nb2 .nbList{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:min-content}
-.scratch.nb2 .nbPage{flex:none;max-width:none}
-.scratch.nb2 .nbPage header{display:flex;align-items:center;gap:5px;margin:0 0 4px;padding:0;background:none;color:inherit;border-radius:0;box-shadow:none;min-height:0;position:static;overflow:visible}.scratch.nb2 .nbPage header::before,.scratch.nb2 .nbPage header::after{content:none;display:none}
-.scratch.nb2 .nbPage header .nbN{font-weight:700;color:#6b5a3a;min-width:1.6em;text-align:center}
-.scratch.nb2 .nbPage .nbTitle{flex:1;min-width:0;border:1px solid #cbbb99;border-radius:8px;background:#fffcf4;padding:6px 8px;font:inherit;color:#3d3220}
-.scratch.nb2 .nbPage .nbChap,.scratch.nb2 .nbPage .nbDel{min-height:34px;padding:4px 8px;font-size:13px}
-.scratch.nb2 .nbPage .nbDel.arm{background:#b32c30;color:#fff;border-color:#b32c30}
-.scratch.nb2 .nbPage.chap header{background:#1d5b5f;border-radius:10px;padding:4px}
-.scratch.nb2 .nbPage.chap header .nbN{color:#fff}
-.scratch.nb2 .nbPage.chap .nbTitle{font-weight:700;font-size:1.05em}
-.scratch.nb2 .nbPage.cur .nbSheet{outline:3px solid #b79a62}
-.scratch.nb2 .nbSheet{position:relative;background-size:100% 100%;background-color:#fff4d8;box-shadow:0 2px 10px #0003;border-radius:3px}
-.scratch.nb2 .nbSheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0;box-shadow:none;touch-action:none}
-.scratch.nb2 .sheetWrap.moving canvas{cursor:grab}
-.scratch.nb2 .nbAdd{display:block;margin:14px auto 6px;padding:12px;border:2px dashed #b79a62;background:#fff8e6;font-weight:700}
-.scratch.nb2 .nbSave span{font-weight:700;color:#6b5a3a;margin-right:2px}
-.scratch.nb2 .nbSave button{flex:1 1 150px}
-.scratch.nb2 .nbNote{opacity:.85}
-@media(max-width:550px){.scratch.nb2 .sheetWrap{height:60vh;padding:6px}.scratch.nb2 .nbPage .nbChap{font-size:0;padding:4px 7px}.scratch.nb2 .nbPage .nbChap::before{content:"📑";font-size:16px}}
-.scratch.nb2 .nbSizes{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border:1px solid #cbbb99;border-radius:10px;background:#fffcf4}
-.scratch.nb2 .nbSizes button{min-height:36px;min-width:34px;padding:0;display:grid;place-items:center;border:0;background:none}
-.scratch.nb2 .nbSizes i{display:block;border-radius:50%;background:#3d3220}
-.scratch.nb2 .nbSizes button[aria-pressed=true]{background:#514533;border-radius:8px}
-.scratch.nb2 .nbSizes button[aria-pressed=true] i{background:#fff}
-/* ===== fim UI-CADERNO ===== */
-</style><!-- /UI-CADERNO:CSS -->
 
 <!-- UI-CALCULADORA:CSS --><style id="ui-calculadora-css">
 /* ===== UI-CALCULADORA · separadores e modo gráfico (Claude, 2026-12-18) ===== */
@@ -1070,6 +1074,71 @@ desk();
 /* ===== fim UI-CALCULADORA ===== */
 </script><!-- /UI-CALCULADORA:JS -->
 
+
+
+<!-- UI-NIVEIS:JS --><script id="ui-niveis-js">
+/* ===== UI-NIVEIS · escurecimento progressivo, Boss, preferências (Claude, 2026-12-18)
+   Não altera dados, avaliação nem sincronização: só envolve game() e award() para aplicar o aspecto.
+   Preferência guardada só neste navegador em localStorage 'ct1.ui.tema' (claro | escuro | progressivo). */
+(function(){
+ if(typeof window.game!=='function'||window.__uiNiveis)return;window.__uiNiveis=true;
+ const KEY='ct1.ui.tema',NAMES={claro:'☀️ Claro',escuro:'🌙 Escuro',progressivo:'🌗 Progressivo'};
+ const pref=()=>{try{return localStorage.getItem(KEY)||'progressivo'}catch(e){return 'progressivo'}};
+ const quiet=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const baseGame=window.game,baseAward=window.award;
+ let lastLv=-1;
+ function apply(i){
+  const g=document.getElementById('game');if(!g)return;const art=g.closest('article');if(!art)return;
+  const p=pref(),dark=p==='escuro'||(p==='progressivo'&&i>=4);
+  art.classList.add('lv');art.dataset.lv=i;
+  art.classList.toggle('lv-dark',dark);art.classList.toggle('lv-light',p==='claro'&&i>=4);art.classList.toggle('lv-boss',i===7);
+  if(!g.querySelector('.uiTheme')){
+   const t=document.createElement('div');t.className='uiTheme';t.setAttribute('role','group');t.setAttribute('aria-label','Aspecto dos exercícios');
+   t.innerHTML=Object.keys(NAMES).map(v=>'<button type="button" data-t="'+v+'" aria-pressed="'+(p===v)+'">'+NAMES[v]+'</button>').join('')+'<span class="lvSr" aria-live="polite"></span>';
+   t.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;try{localStorage.setItem(KEY,b.dataset.t)}catch(_){}
+    t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply(+art.dataset.lv)});
+   g.prepend(t);
+  }
+  const lab=(window.labels||[])[i]||'';const sr=g.querySelector('.lvSr');if(sr&&lastLv!==i)sr.textContent='Nível '+(i+1)+' de 8 · '+lab;
+  const box=g.querySelector(':scope>.box');
+  if(box&&lastLv!==i&&!quiet()){box.classList.remove('lv-in');void box.offsetWidth;box.classList.add('lv-in')}
+  if(i===7&&box)bossBar(box);
+  lastLv=i;
+ }
+ function bossBar(box){
+  if(box.querySelector('.bossBar'))return;
+  const bar=document.createElement('div');bar.className='bossBar';
+  bar.innerHTML='<span>⚔️ BOSS</span><div class="hp" role="progressbar" aria-label="Energia do Boss" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><b>100%</b>';
+  box.insertBefore(bar,box.children[1]||null);
+  const stage=box.querySelector('#stage');if(!stage)return;
+  const upd=()=>{let hp=100;const ta=stage.querySelector('textarea'),paper=stage.querySelector('#paper'),model=stage.querySelector('#model');
+   if((ta&&ta.value.trim().length>=40)||(paper&&paper.checked))hp-=30;
+   if(model&&!model.hidden){hp-=10;const c=[...model.querySelectorAll('input[type=checkbox]')];if(c.length)hp-=60*c.filter(x=>x.checked).length/c.length}
+   setHp(bar,hp)};
+  stage.addEventListener('input',upd);stage.addEventListener('change',upd);stage.addEventListener('click',()=>setTimeout(upd,0));
+ }
+ function setHp(bar,hp){hp=Math.max(0,Math.round(hp));bar.querySelector('i').style.width=hp+'%';bar.querySelector('b').textContent=hp+'%';bar.querySelector('.hp').setAttribute('aria-valuenow',hp)}
+ function victory(){
+  const g=document.getElementById('game'),box=g&&g.querySelector(':scope>.box');if(!box||box.querySelector('.bossWin'))return;
+  const bar=box.querySelector('.bossBar');if(bar)setHp(bar,0);
+  const w=document.createElement('div');w.className='bossWin';w.setAttribute('role','status');
+  w.innerHTML='<span class="trophy" aria-hidden="true">🏆</span><h3>Boss vencido!</h3><p>Justificação completa. Esta competência está no nível máximo.</p><div class="row"><button type="button" class="go" data-a="again">↻ Repetir o desafio</button><button type="button" data-a="top">Voltar ao nível 1</button></div>';
+  w.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='again')window.game(7);if(a==='top')window.game(0)});
+  if(!quiet())for(let n=0;n<18;n++){const s=document.createElement('i');s.className='spark';const ang=Math.random()*6.283,d=60+Math.random()*90;
+   s.style.cssText='left:50%;top:38px;--dx:'+Math.cos(ang)*d+'px;--dy:'+Math.sin(ang)*d+'px;animation-delay:'+(Math.random()*.25)+'s';w.append(s)}
+  box.append(w);w.scrollIntoView({block:'nearest',behavior:quiet()?'auto':'smooth'});
+ }
+ /* Os 8 níveis ficam todos no mesmo separador (Treino). O antigo separador «Desafios» (7) abre o Treino. */
+ window.game=function(i){
+  try{if(typeof mode!=='undefined'&&mode===7&&typeof openTab==='function'){openTab(5);if(i)window.game(i);return}}catch(e){}
+  const r=baseGame.apply(this,arguments);try{apply(i);title()}catch(e){console.warn('UI-NIVEIS',e)}return r};
+ function title(){const g=document.getElementById('game');if(!g||typeof mode==='undefined'||mode!==5)return;const art=g.closest('article'),h=art&&art.querySelector('h2');
+  if(h&&!h.dataset.t){h.dataset.t=1;h.textContent='Treino · 8 níveis, do mais fácil ao Boss'}}
+ window.award=function(){const r=baseAward.apply(this,arguments);try{if(window.level===7||level===7)victory()}catch(e){}return r};
+})();
+/* ===== fim UI-NIVEIS ===== */
+</script><!-- /UI-NIVEIS:JS -->
+
 <!-- UI-CADERNO:JS --><script id="ui-caderno-js">
 /* ===== UI-CADERNO · caderno digital (Claude, 2026-12-18, v3)
    1) Painéis do caderno e da calculadora redimensionáveis + botão ⛶ (ecrã inteiro).
@@ -1146,12 +1215,12 @@ desk();
  /* ---------- caderno ---------- */
  window.notebook=function(host){
   const code=(l()&&l().code)||'aula',key=who()+'|'+code;
-  let book={pages:[{paper:'Quadriculado',title:'',chap:false,lines:[]}],cur:0,when:0},hist=[],redo=[],tool=0,width=6,z=1,moving=false,ready=false,active=null,saveT=0,cloudT=0,status='';
+  let book={pages:[{paper:'Quadriculado',title:'',chap:false,lines:[]}],cur:0,when:0},hist=[],redo=[],tool=0,width=3,z=1,moving=false,ready=false,active=null,saveT=0,cloudT=0,status='';
   const pad=document.createElement('div');pad.className='scratch nb2';
   pad.innerHTML=
    '<div class="tools nbRow"><select class="nbPaper" aria-label="Papel desta página" title="Papel desta página"><option>Quadriculado</option><option>Pautado</option><option>Liso</option><option>Orbitais</option></select>'+
    '<span class="inks" role="group" aria-label="Cor da caneta">'+PENS().map(([n,c],i)=>'<button type="button" class="swatch" data-pen="'+i+'" aria-label="'+n+'" title="'+n+'" style="--pen:'+c+'"></button>').join('')+'</span>'+
-   '<span class="nbSizes" role="group" aria-label="Espessura do lápis"><span aria-hidden="true">✏️</span>'+[3,6,10,16].map(w=>'<button type="button" data-size="'+w+'" aria-label="Espessura '+w+'" title="Espessura '+w+'"><i style="width:'+(w+4)+'px;height:'+(w+4)+'px"></i></button>').join('')+'</span><button type="button" data-pen="'+ERASER+'" title="Borracha">🧽 Borracha</button><button type="button" data-a="undo" title="Desfazer" aria-label="Desfazer">↶</button><button type="button" data-a="redo" title="Refazer" aria-label="Refazer">↷</button><button type="button" data-a="clear" title="Limpar a página que estás a ver">Limpar</button></div>'+
+   '<span class="nbSizes" role="group" aria-label="Espessura do lápis"><span aria-hidden="true">✏️</span>'+[1.5,3,6,10].map(w=>'<button type="button" data-size="'+w+'" aria-label="Espessura '+w+'" title="Espessura '+w+'"><i style="width:'+(w*1.6+3)+'px;height:'+(w*1.6+3)+'px"></i></button>').join('')+'</span><button type="button" data-pen="'+ERASER+'" title="Borracha">🧽 Borracha</button><button type="button" data-a="undo" title="Desfazer" aria-label="Desfazer">↶</button><button type="button" data-a="redo" title="Refazer" aria-label="Refazer">↷</button><button type="button" data-a="clear" title="Limpar a página que estás a ver">Limpar</button></div>'+
    '<div class="nbRow nbNav"><select class="nbIndex" aria-label="Índice do caderno"></select><span class="nbZoom"><button type="button" data-a="zout" aria-label="Reduzir">−</button><b class="nbZ">100%</b><button type="button" data-a="zin" aria-label="Ampliar">+</button></span><button type="button" data-a="fitw" title="Ajustar à largura">↔</button><button type="button" data-a="fitp">📄 Página inteira</button><button type="button" data-a="move" aria-pressed="false" title="Deslocar com o dedo sem escrever">✋</button></div>'+
    '<div class="sheetWrap" tabindex="0" aria-label="Páginas do caderno"><div class="nbList"></div><button type="button" class="nbAdd" data-a="add">➕ Nova página</button></div>'+
    '<div class="nbRow nbSave"><span>Exportar</span><button type="button" data-a="png">🖼️ PNG do visível</button><button type="button" data-a="pdf1">📄 PDF desta página</button><button type="button" class="go" data-a="pdf">📕 PDF do caderno</button></div>'+
@@ -1264,7 +1333,7 @@ desk();
 <!-- UI-PERCURSO:JS --><script id="ui-percurso-js">
 /* ===== UI-PERCURSO · cada aula em dois modos (Estudar / Praticar) + «Continuar» (Claude, 2026-12-18)
    Só muda a navegação: os mesmos separadores (openTab(m)) e os mesmos critérios (stepsOf). 
-   🏠 Aula (m=0, Objectivos) · 📖 Estudar: Resumo 1, Vídeos 2, Explorar 3, Memorizar 4 · 🎮 Praticar: Treino 5 (8 níveis; o antigo separador 7 abre o 5), Verifica 8, Exame 9 · 📚 Recursos: Manual 6, Dúvidas 10. */
+   🏠 Aula (m=0, Objectivos) · 📖 Estudar: Resumo 1, Vídeos 2, Explorar 3, Memorizar 4 · 🎮 Praticar: Treino 5 (8 níveis + exercícios da Aula Digital; o antigo separador 7 abre o 5), Verifica 8, Exame 9 · 📚 Recursos: Manual 6, Dúvidas 10. */
 (function(){
  if(window.__uiPercurso||typeof window.openTab!=='function')return;window.__uiPercurso=true;
  const E=[1,2,3,4],P=[5,8,9],R=[6,10],ORDER=[1,2,3,4,5,8,9,6,10];
@@ -1274,7 +1343,7 @@ desk();
  const nextStep=()=>{const s=steps();return ORDER.find(m=>!s[m])};
  let resOpen=false;
  const baseOpen=window.openTab;
- window.openTab=function(m){if(m===7)m=5;const r=baseOpen.call(this,m);try{if(l().ch.length){draw(m);if(m===0)start();else tail(m)}}catch(e){console.warn('UI-PERCURSO',e)}return r};
+ window.openTab=function(m){if(m===7)m=5;const r=baseOpen.call(this,m);try{if(l().ch.length){draw(m);if(m===0)start();else{if(m===5)aulaDigital();tail(m)}}}catch(e){console.warn('UI-PERCURSO',e)}return r};
  const baseRefresh=window.refreshPath;
  if(typeof baseRefresh==='function')window.refreshPath=function(){const r=baseRefresh.apply(this,arguments);try{if(l().ch.length&&typeof mode!=='undefined'&&document.getElementById('menu').classList.contains('uiP'))draw(mode)}catch(e){}return r};
  window.uiGo=m=>{openTab(m);const t=document.getElementById('menu');t&&t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
@@ -1295,6 +1364,16 @@ desk();
   const d=document.createElement('div');d.className='uiStart';
   d.innerHTML='<button type="button" class="go-big" onclick="uiContinue()">'+(n==null?'✓ Aula concluída · ver o mapa':!s.some((x,j)=>x&&j>0)?'▶ Começar':'▶ Continuar')+'<small>'+(n==null?'Podes repetir qualquer etapa':'Próximo: '+NAME[n].replace(/^\S+ /,''))+'</small></button>';
   box.append(d)} /* depois de «O que vais aprender»: primeiro lê-se, depois começa-se */
+ /* No Treino: exercícios interactivos da Aula Digital desta aula (os mesmos links de «Todos os recursos»). */
+ function aulaDigital(){const v=l(),html=v.ch.at(-1)&&v.ch.at(-1)[1];if(!html)return;const t=document.createElement('div');t.innerHTML=html;
+  const groups={'Actividades':[],'Quizzes':[],'Testes interactivos':[]};
+  t.querySelectorAll('li').forEach(li=>{const a=li.querySelector('a[href^="https://auladigital.leya.com/"]'),em=li.querySelector('em');if(!a||!em)return;const k=em.textContent;
+   const g=/Teste/i.test(k)?'Testes interactivos':/Quiz/i.test(k)?'Quizzes':/Actividade|Ficha/i.test(k)?'Actividades':null;if(!g)return;
+   const pg=(li.textContent.match(/p\.\s*\d+/)||[''])[0];groups[g].push('<li><a target="_blank" rel="noopener" href="'+a.href+'">'+a.textContent+'</a>'+(pg?' · '+pg:'')+'</li>')});
+  const n=Object.values(groups).reduce((x,y)=>x+y.length,0);if(!n)return;
+  const art=document.createElement('article');art.className='uiAD';
+  art.innerHTML='<h2>📱 Exercícios interactivos da Aula Digital</h2><p class="quiet">Do manual 10Q. Abrem com a tua conta da Aula Digital e não contam para o progresso aqui.</p>'+Object.entries(groups).filter(([,a])=>a.length).map(([g,a])=>'<h3>'+g+'</h3><ul>'+a.join('')+'</ul>').join('');
+  box.append(art)}
  function tail(m){const g=group(m);if(!g)return;const i=g.indexOf(m),nx=g[i+1],n=nextStep();
   const d=document.createElement('div');d.className='uiNext';
   let h='';if(nx!=null)h+='<button type="button" class="go" onclick="uiGo('+nx+')">Seguinte: '+NAME[nx]+' →</button>';
@@ -1306,67 +1385,4 @@ desk();
 })();
 /* ===== fim UI-PERCURSO ===== */
 </script><!-- /UI-PERCURSO:JS -->
-
-<!-- UI-NIVEIS:JS --><script id="ui-niveis-js">
-/* ===== UI-NIVEIS · escurecimento progressivo, Boss, preferências (Claude, 2026-12-18)
-   Não altera dados, avaliação nem sincronização: só envolve game() e award() para aplicar o aspecto.
-   Preferência guardada só neste navegador em localStorage 'ct1.ui.tema' (claro | escuro | progressivo). */
-(function(){
- if(typeof window.game!=='function'||window.__uiNiveis)return;window.__uiNiveis=true;
- const KEY='ct1.ui.tema',NAMES={claro:'☀️ Claro',escuro:'🌙 Escuro',progressivo:'🌗 Progressivo'};
- const pref=()=>{try{return localStorage.getItem(KEY)||'progressivo'}catch(e){return 'progressivo'}};
- const quiet=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const baseGame=window.game,baseAward=window.award;
- let lastLv=-1;
- function apply(i){
-  const g=document.getElementById('game');if(!g)return;const art=g.closest('article');if(!art)return;
-  const p=pref(),dark=p==='escuro'||(p==='progressivo'&&i>=4);
-  art.classList.add('lv');art.dataset.lv=i;
-  art.classList.toggle('lv-dark',dark);art.classList.toggle('lv-light',p==='claro'&&i>=4);art.classList.toggle('lv-boss',i===7);
-  if(!g.querySelector('.uiTheme')){
-   const t=document.createElement('div');t.className='uiTheme';t.setAttribute('role','group');t.setAttribute('aria-label','Aspecto dos exercícios');
-   t.innerHTML=Object.keys(NAMES).map(v=>'<button type="button" data-t="'+v+'" aria-pressed="'+(p===v)+'">'+NAMES[v]+'</button>').join('')+'<span class="lvSr" aria-live="polite"></span>';
-   t.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;try{localStorage.setItem(KEY,b.dataset.t)}catch(_){}
-    t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply(+art.dataset.lv)});
-   g.prepend(t);
-  }
-  const lab=(window.labels||[])[i]||'';const sr=g.querySelector('.lvSr');if(sr&&lastLv!==i)sr.textContent='Nível '+(i+1)+' de 8 · '+lab;
-  const box=g.querySelector(':scope>.box');
-  if(box&&lastLv!==i&&!quiet()){box.classList.remove('lv-in');void box.offsetWidth;box.classList.add('lv-in')}
-  if(i===7&&box)bossBar(box);
-  lastLv=i;
- }
- function bossBar(box){
-  if(box.querySelector('.bossBar'))return;
-  const bar=document.createElement('div');bar.className='bossBar';
-  bar.innerHTML='<span>⚔️ BOSS</span><div class="hp" role="progressbar" aria-label="Energia do Boss" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><b>100%</b>';
-  box.insertBefore(bar,box.children[1]||null);
-  const stage=box.querySelector('#stage');if(!stage)return;
-  const upd=()=>{let hp=100;const ta=stage.querySelector('textarea'),paper=stage.querySelector('#paper'),model=stage.querySelector('#model');
-   if((ta&&ta.value.trim().length>=40)||(paper&&paper.checked))hp-=30;
-   if(model&&!model.hidden){hp-=10;const c=[...model.querySelectorAll('input[type=checkbox]')];if(c.length)hp-=60*c.filter(x=>x.checked).length/c.length}
-   setHp(bar,hp)};
-  stage.addEventListener('input',upd);stage.addEventListener('change',upd);stage.addEventListener('click',()=>setTimeout(upd,0));
- }
- function setHp(bar,hp){hp=Math.max(0,Math.round(hp));bar.querySelector('i').style.width=hp+'%';bar.querySelector('b').textContent=hp+'%';bar.querySelector('.hp').setAttribute('aria-valuenow',hp)}
- function victory(){
-  const g=document.getElementById('game'),box=g&&g.querySelector(':scope>.box');if(!box||box.querySelector('.bossWin'))return;
-  const bar=box.querySelector('.bossBar');if(bar)setHp(bar,0);
-  const w=document.createElement('div');w.className='bossWin';w.setAttribute('role','status');
-  w.innerHTML='<span class="trophy" aria-hidden="true">🏆</span><h3>Boss vencido!</h3><p>Justificação completa. Esta competência está no nível máximo.</p><div class="row"><button type="button" class="go" data-a="again">↻ Repetir o desafio</button><button type="button" data-a="top">Voltar ao nível 1</button></div>';
-  w.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='again')window.game(7);if(a==='top')window.game(0)});
-  if(!quiet())for(let n=0;n<18;n++){const s=document.createElement('i');s.className='spark';const ang=Math.random()*6.283,d=60+Math.random()*90;
-   s.style.cssText='left:50%;top:38px;--dx:'+Math.cos(ang)*d+'px;--dy:'+Math.sin(ang)*d+'px;animation-delay:'+(Math.random()*.25)+'s';w.append(s)}
-  box.append(w);w.scrollIntoView({block:'nearest',behavior:quiet()?'auto':'smooth'});
- }
- /* Os 8 níveis ficam todos no mesmo separador (Treino). O antigo separador «Desafios» (7) abre o Treino. */
- window.game=function(i){
-  try{if(typeof mode!=='undefined'&&mode===7&&typeof openTab==='function'){openTab(5);if(i)window.game(i);return}}catch(e){}
-  const r=baseGame.apply(this,arguments);try{apply(i);title()}catch(e){console.warn('UI-NIVEIS',e)}return r};
- function title(){const g=document.getElementById('game');if(!g||typeof mode==='undefined'||mode!==5)return;const art=g.closest('article'),h=art&&art.querySelector('h2');
-  if(h&&!h.dataset.t){h.dataset.t=1;h.textContent='Treino · 8 níveis, do mais fácil ao Boss'}}
- window.award=function(){const r=baseAward.apply(this,arguments);try{if(window.level===7||level===7)victory()}catch(e){}return r};
-})();
-/* ===== fim UI-NIVEIS ===== */
-</script><!-- /UI-NIVEIS:JS -->
 </html>

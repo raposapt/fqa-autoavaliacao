@@ -36,3 +36,4 @@
 ## v3.2 (2026-12-18, pedido do Ark)
 - Espessura: ✏️ seguido de 4 círculos de tamanhos diferentes (3, 6, 10, 16).
 - 🗑 numa página que abre capítulo retira **só o capítulo** (a página e as seguintes ficam). Apagar uma página pede confirmação e pode ser desfeito com ↶ (também retirar capítulo e limpar a única página).
+- Espessuras passam a 1,5 · 3 · 6 · 10 (saiu a mais grossa, entrou uma mais fina); a predefinida é 3.
