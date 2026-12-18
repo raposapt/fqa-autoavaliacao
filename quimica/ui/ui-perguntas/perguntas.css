@@ -1,0 +1,9 @@
+/* UI-PERGUNTAS */
+.quick.uiPQ .uiPQbar{display:flex;gap:4px;margin:6px 0 8px}
+.quick.uiPQ .uiPQbar i{flex:1;height:6px;border-radius:3px;background:#0002}
+.quick.uiPQ .uiPQbar i.done{background:#199855}
+.quick.uiPQ .uiPQbar i.here{background:var(--tone,#2a6fd6)}
+.quick.uiPQ .reason .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quick.uiPQ .uiPQnext{font-weight:700}
+@media (prefers-reduced-motion:no-preference){.quick.uiPQ .reason.good{animation:uiPQin .25s ease-out}}
+@keyframes uiPQin{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
