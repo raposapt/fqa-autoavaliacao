@@ -1,0 +1,19 @@
+/* ===== UI-CALCULADORA · separadores e modo gráfico (Claude, 2026-12-18) ===== */
+.calcPane .cTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 8px}
+.calcPane .cTabs button{min-height:38px;border-radius:9px;background:#fff;color:#123143;font-weight:650;border:1px solid #c9d4da}
+.calcPane .cTabs button[aria-selected=true]{background:#123143;color:#fff;border-color:#123143}
+.calcPane.cWide{width:min(560px,96vw)}
+.calcPane .cGraf .gFns{display:grid;gap:4px}
+.calcPane .cGraf .gFns label{display:flex;align-items:center;gap:6px}
+.calcPane .cGraf .gFns b{color:var(--c);min-width:2.8em;font-size:14px}
+.calcPane .cGraf .gFns input{text-align:left;font-size:16px;padding:6px 8px;border:2px solid #d4dde3;border-left:5px solid var(--c);border-radius:8px;width:100%}
+.calcPane .cGraf .gKeys{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:6px 0}
+.calcPane .cGraf .gKeys button{min-height:34px;padding:2px 0;font-size:14px;background:#fff;color:#123143;border-radius:8px;border:1px solid #d4dde3}
+.calcPane .cGraf canvas{display:block;width:100%;border-radius:8px;border:1px solid #c9d4da;touch-action:none;cursor:crosshair;background:#fff}
+.calcPane .cGraf .gRead{display:block;text-align:left;font-size:13px;font-weight:600;padding:4px 2px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.calcPane .cGraf .gBar{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.calcPane .cGraf .gBar button{min-height:34px;padding:2px 10px;border-radius:8px;background:#fff;color:#123143;border:1px solid #c9d4da}
+.calcPane .cGraf .gBar label{display:flex;align-items:center;gap:4px;font-size:13px;flex:1;min-width:150px}
+.calcPane .cGraf .gBar input{width:4.6em;padding:4px;font-size:14px;text-align:center;display:inline-block}
+.qPanel.uiMax.calcPane .cGraf canvas{max-height:calc(100dvh - 330px);object-fit:contain}
+/* ===== fim UI-CALCULADORA ===== */

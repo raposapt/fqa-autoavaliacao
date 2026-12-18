@@ -6,3 +6,7 @@
 - A lista de subdomínios (`#unitPicker`) fica escondida, porque as caixas fazem o mesmo. Fica só a lista das aulas, a toda a largura.
 - O «Diagnóstico e testes» deixa de ter entrada no topo, por decisão do Ark: os testes já estão em cada módulo. O diagnóstico inicial continua acessível a partir da aula 1.1.01 («Ponto de partida»).
 - Só mexe na apresentação: envolve `refreshPath` e não altera dados.
+
+## 2026-12-18 · lista de aulas no cabeçalho e caixa do Verifica (pedido do Ark)
+- A caixa da lista de aulas por cima do cabeçalho deixou de aparecer (repetia a informação). A mesma lista abre pelo botão **☰ Aulas** no canto do rectângulo grande, ou tocando no título da aula (o #lessonPicker é movido para debaixo do cabeçalho; o original continua a funcionar).
+- A caixa «Domínio —» passa a «📝 Verifica por fazer» / «📝 Verifica 60% · precisa de 70%» / «📝 Verifica 80% ✓», com explicação ao passar o rato, e abre o Verifica ao tocar. Escondida em aulas sem Verifica.
