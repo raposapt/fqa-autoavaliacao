@@ -1,0 +1,34 @@
+/* ===== UI-MAPA · mapa de aprendizagem das 53 aulas (Claude, 2026-12-18) ===== */
+.mapa{--done:#2e9d4f;--part:#e8b100}
+.mapa .resume{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:16px;border-radius:14px;background:linear-gradient(110deg,var(--tone,#10594d),#16283a);color:#fff;margin-bottom:14px}
+.mapa .resume small{opacity:.85;display:block}
+.mapa .resume strong{font-size:18px;display:block}
+.mapa .resume button{background:#fff;color:#123;border:0;font-weight:750;min-height:48px;padding:10px 18px;border-radius:12px}
+.mapa .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 12px}
+.mapa .legend span{display:inline-flex;align-items:center;gap:6px}
+.mapa .legend i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid #7b8a96}
+.mapa .legend .d{background:var(--done);border-color:var(--done)}.mapa .legend .p{background:conic-gradient(var(--part) 0 50%,transparent 0);border-color:var(--part)}
+.mapa .dom{margin:18px 0 6px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;opacity:.8}
+.mapa .sub{border:1px solid #20354a1c;border-left:5px solid var(--ink);border-radius:14px;padding:12px 12px 10px;margin:10px 0;background:var(--pale)}
+.mapa .sub header{all:unset;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--ink);font-weight:750}
+.mapa .sub header .ulbar{margin-left:auto}
+.mapa .trail{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:center;margin-top:10px;padding:2px}
+.mapa .node{position:relative;width:46px;height:46px;min-height:0;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:800;font-size:14px;border:2.5px solid #9aa8b3;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;transition:transform .15s}
+.mapa .node:after{content:"";position:absolute;left:100%;top:50%;width:6px;height:3px;background:#9aa8b366}
+.mapa .trail .node:last-child:after{display:none}
+.mapa .node.part{border-color:var(--part);background:conic-gradient(#e8b10055 0 var(--pc),#fff 0)}
+.mapa .node.done{background:var(--done);border-color:var(--done);color:#fff}
+.mapa .node.next{box-shadow:0 0 0 4px #e8b10066}
+.mapa .node.here{outline:3px solid var(--ink);outline-offset:3px}
+.mapa .node[aria-expanded="true"]{transform:scale(1.12)}
+.mapa .node:hover{transform:scale(1.08)}
+.mapa .peek{margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #20354a1c}
+.mapa .peek h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.mapa .peek p{margin:0 0 8px;font-size:15px}
+.mapa .peek .row{margin:6px 0 0}
+.mapa .peek .row button{min-height:46px}
+/* barras n/N dos subdomínios em ecrãs pequenos: deixam de se sobrepor ao título */
+@media(max-width:600px){#units .ulbar{position:static;margin:2px 0 4px;gap:4px;font-size:11px}#units .ulbar i{width:56px;height:6px}#units button{display:flex;flex-direction:column;align-items:flex-start}.mapa .sub header{flex-wrap:wrap}}
+@media(max-width:600px){.mapa .node{width:42px;height:42px;font-size:13px}.mapa .resume button{width:100%}}
+@media(prefers-reduced-motion:reduce){.mapa .node{transition:none}}
+/* ===== fim UI-MAPA ===== */

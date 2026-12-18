@@ -1,0 +1,4 @@
+/* ===== UI-AULAS · exercícios interactivos ligados a aulas (Claude, 2026-12-18) ===== */
+.uiAula .uiAulaNav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+.uiAula .uiAulaNav span{font-size:14px;opacity:.8}
+/* ===== fim UI-AULAS ===== */
