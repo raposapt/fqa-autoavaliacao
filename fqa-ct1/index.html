@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>FQA · 10.º CT1</title>
+<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/a/macros/esjs-mafra.net/s/AKfycbxTXByExyEsfjr-6jmV6ecmCLajheqKRU2ZgBQrg2IrrTU6BgOPo2SRi3blXIhMt2MBlA/exec"></noscript>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e8f4f3;color:#17364a;font:17px/1.5 system-ui,sans-serif;padding:18px}main{width:min(100%,460px);background:white;border-radius:22px;padding:clamp(22px,6vw,40px);box-shadow:0 12px 36px #12374712}strong{color:#10665c;letter-spacing:.08em}h1{font-size:1.75rem;line-height:1.16}a{display:block;text-align:center;padding:14px;background:#11675a;border-radius:12px;color:white;font-weight:650;text-decoration:none}a:focus-visible{outline:3px solid #e8ab32;outline-offset:3px}
+</style>
+</head>
+<body>
+<main><strong>10.º CT1</strong><h1>Física e Química A</h1>
+<p>A abrir a plataforma… Se a Google pedir uma conta, escolhe a da escola.</p>
+<a id="entrar" href="https://script.google.com/a/macros/esjs-mafra.net/s/AKfycbxTXByExyEsfjr-6jmV6ecmCLajheqKRU2ZgBQrg2IrrTU6BgOPo2SRi3blXIhMt2MBlA/exec">Entrar na plataforma →</a></main>
+<script>
+const link=document.getElementById('entrar');
+const destino=new URL(link.href);
+const aula=new URLSearchParams(location.search).get('aula');
+if (/^[12]\.[123]\.\d{2}$/.test(aula||'')) destino.searchParams.set('aula',aula);
+link.href=destino.href;
+location.replace(destino.href);
+</script>
+</body>
+</html>
