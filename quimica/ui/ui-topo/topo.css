@@ -1,0 +1,9 @@
+/* ===== UI-TOPO · caixas dos subdomínios com nome completo e barra de cor; sem a lista de subdomínios (Claude, 2026-12-18) ===== */
+#unitPicker{display:none!important}
+.group{grid-template-columns:1fr!important}
+#units button span.uiFull{display:block;font-size:13px;line-height:1.25;font-weight:650;margin-top:2px;overflow-wrap:normal;hyphens:auto}
+#units .ulbar b,#domains .ulbar b{display:none}
+#units .ulbar i,#domains .ulbar i{width:64px;height:9px;border-radius:5px;background:#20354a1f}
+#units .ulbar em,#domains .ulbar em{border-radius:5px}
+@media(max-width:600px){.top .row button{padding:7px 6px;font-size:12px}#units button span.uiFull{font-size:12px}#units .ulbar{position:absolute!important;top:8px;right:8px;margin:0!important}#units .ulbar i{width:40px!important;height:7px!important}}
+/* ===== fim UI-TOPO ===== */
