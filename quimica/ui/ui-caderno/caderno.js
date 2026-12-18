@@ -22,7 +22,7 @@
  const idb=()=>dbp??=new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
  async function load(key){try{const d=await idb();return await new Promise(r=>{const q=d.transaction(ST).objectStore(ST).get(key);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){try{return JSON.parse(localStorage.getItem(DBN+':'+key))}catch(_){return null}}}
  async function store(key,val){try{const d=await idb();await new Promise((r,j)=>{const t=d.transaction(ST,'readwrite');t.objectStore(ST).put(val,key);t.oncomplete=r;t.onerror=()=>j(t.error)})}catch(e){try{localStorage.setItem(DBN+':'+key,JSON.stringify(val))}catch(_){}}}
- const who=()=>{try{return (typeof person!=='undefined'&&person&&person.id)||'local'}catch(e){return 'local'}};
+ const who=()=>{try{if(typeof boot!=='undefined'&&boot&&boot.profile&&boot.profile.email)return (boot.testMode===true?'teste:':boot.preview?'vista:':'')+boot.profile.email;return (typeof person!=='undefined'&&person&&person.id)||'local'}catch(e){return 'local'}};
 
  /* ---------- desenho ---------- */
  const PENS=()=>{try{return pens}catch(e){return [['Azul','#153c75'],['Vermelho','#b32c30'],['Verde','#087455'],['Violeta','#7344ac'],['Laranja','#b85105'],['Preto','#242629']]}};

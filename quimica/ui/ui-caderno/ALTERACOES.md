@@ -25,3 +25,10 @@
 - Memória: só as páginas perto do ecrã têm canvas; as outras são redesenhadas a partir dos traços quando aparecem. Papel como imagem de fundo (uma por tipo).
 - **Gravação**: automática no dispositivo (IndexedDB) e, na versão escolar, na conta do aluno se o servidor tiver `lerCaderno`/`guardarCaderno` (a mais recente ganha). Código do servidor proposto em `servidor/caderno.gs` (ficheiro JSON por aluno e aula numa pasta privada do Drive do professor; usa contexto_/testeCT1_). **Não foi integrado no CT1-Google** (pasta do ChatGPT).
 - Testado: scroll, índice, títulos/capítulo, gravação após recarregar, nuvem simulada (outro dispositivo abre o mesmo caderno), PNG/PDF (pdfinfo), dois dedos.
+
+## v3.1 · gravação na conta escolar integrada (2026-12-18, Ark escolheu «Claude junta já»)
+- `CT1-Google/escola/servidor.gs`: acrescentado no fim o bloco «Caderno digital» (lerCaderno, guardarCaderno e auxiliares). Guarda o caderno comprimido (gzip + base64, partes de 45 000 caracteres) numa folha oculta **«Cadernos»** da folha privada do professor: uma linha por conta e aula. **Sem novas autorizações** (usa só SpreadsheetApp, já autorizado). Valida a conta (token), o código da aula e o formato; LockService.
+- `CT1-Google/gerar-escola.py`: rodapé passa a dizer que o caderno fica guardado na conta escolar.
+- Cliente: chave local por e-mail do aluno na versão escolar (computadores partilhados não misturam cadernos); entre local e conta, abre o mais recente.
+- Testes: gerar-escola.py PASS (todos) e simulação do servidor em node (grava/lê 30 páginas, encolhe, modo teste separado, token e aula inválidos recusados).
+- O código do servidor não vai para o GitHub (só a cópia de referência fica na pasta do PC).
