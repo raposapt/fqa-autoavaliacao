@@ -146,8 +146,8 @@
   return new Promise(r=>{try{google.script.run.withSuccessHandler(()=>r(true)).withFailureHandler(()=>r(false)).guardarCaderno(b.token,code,JSON.stringify(data),b.testMode===true)}catch(e){r(false)}})}
 
  /* ---------- caderno ---------- */
- window.notebook=function(host){
-  const code=(l()&&l().code)||'aula',key=who()+'|'+code;
+ window.notebook=function(host,drive=null){
+  const code=drive?.lesson||(l()&&l().code)||'aula',key=drive?null:who()+'|'+code;
   let book={pages:[{paper:'Quadriculado',title:'',chap:false,lines:[]}],cur:0,when:0},hist=[],redo=[],tool=0,width=3,z=1,moving=false,ready=false,active=null,saveT=0,cloudT=0,status='';
   const pad=document.createElement('div');pad.className='scratch nb2';
   pad.innerHTML=
@@ -164,7 +164,7 @@
   const views=new Map(); /* página → {sec,sheet,canvas|null,pen|null} */
   const snapshot=()=>({v:3,pages:book.pages,cur:book.cur,when:book.when});
   function say(t){status=t;note.textContent=t+' · Dois dedos ou Ctrl + roda do rato para ampliar.'}
-  function save(){book.when=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{store(key,snapshot());say(cloud()?'A guardar na conta…':'✓ Guardado neste dispositivo')},400);
+  function save(){book.when=Date.now();if(drive){drive.enqueue(snapshot());return}clearTimeout(saveT);saveT=setTimeout(()=>{store(key,snapshot());say(cloud()?'A guardar na conta…':'✓ Guardado neste dispositivo')},400);
    if(cloud()){clearTimeout(cloudT);cloudT=setTimeout(()=>cloudSave(code,snapshot()).then(ok=>say(ok?'✓ Guardado na conta escolar':'✓ Guardado neste dispositivo (a conta não respondeu)')),2500)}}
   /* páginas */
   function inkView(pg){const v=views.get(pg);if(!v)return;if(!v.canvas){v.canvas=document.createElement('canvas');v.canvas.width=PW;v.canvas.height=PH;v.canvas.setAttribute('aria-label','Página: desenha com o dedo, rato ou caneta');v.canvas.style.touchAction=moving?'auto':'none';v.sheet.append(v.canvas);v.pen=v.canvas.getContext('2d')}ink(v.pen,pg.lines)}
@@ -342,6 +342,11 @@
   pad.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act[b.dataset.a]();if(!/^z|^fit/.test(b.dataset.a))ui()});
   const panel=pad.closest('.qPanel');if(panel)panel.addEventListener('uiresize',()=>setTimeout(()=>zoom(z),30));
   if(window.ResizeObserver){let lw=0;new ResizeObserver(()=>{if(wrap.clientWidth&&wrap.clientWidth!==lw){lw=wrap.clientWidth;zoom(z)}}).observe(wrap)}
+  if(drive){
+   if(drive.book)book=drive.book;
+   book.cur=Math.max(0,Math.min(Number.isInteger(book.cur)?book.cur:0,book.pages.length-1));
+   ready=true;build();goTo(book.cur);say('Caderno pessoal · '+code);return
+  }
   addEventListener('pagehide',()=>{clearTimeout(saveT);if(ready&&book.when)store(key,snapshot())});
   say(cloud()?'A abrir o caderno da conta…':'Guardado automaticamente neste dispositivo');build();
   Promise.all([load(key),cloudLoad(code)]).then(([a,b])=>{const ok=d=>d&&Array.isArray(d.pages)&&d.pages.length;const d=ok(a)&&ok(b)?((b.when||0)>(a.when||0)?b:a):ok(b)?b:ok(a)?a:null;
