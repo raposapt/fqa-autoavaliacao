@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>FQA · Caderno pessoal</title>
+<link rel="stylesheet" href="../caderno.css">
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#173938;font:16px/1.45 system-ui;margin:auto;max-width:980px;padding:16px}
+h1{font: bold 32px Georgia;margin:.2em 0}button,select,input{font:inherit;padding:7px;border-radius:9px;border:1px solid #c8c8bc;background:white;color:inherit;max-width:100%}button{cursor:pointer}button:disabled{opacity:.55}button:hover,button[aria-pressed=true],#connect{background:#146059;color:white}
+.swatch{background:var(--pen)!important;width:26px;height:26px;border-radius:50%}.swatch[aria-pressed=true]{outline:2px solid #403c30;outline-offset:1px}.inks{display:flex;gap:6px;flex-wrap:wrap}
+#status{padding:10px;background:#e1eee6;border-radius:8px}#status.warn{background:#ffe5bd;color:#773712}
+</style>
+<body><small>QUÍMICA · 10.º ANO · PILOTO</small><h1>Caderno pessoal</h1>
+<label>Aula <input id="lesson" value="1.1.01" size="9" maxlength="10"></label>
+<button id="connect">Ligar o Drive escolar</button> <button id="demo">Experimentar sem guardar</button>
+<button hidden id="exit">Fechar caderno</button>
+<p id="status" role="status">Usa uma conta escolar. O modo de demonstração não guarda os teus dados.</p>
+<button id="backup" hidden>Exportar cópia editável</button> <label id="resume">Abrir cópia local em demonstração <input id="local" type="file" accept=".json"></label><main></main>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="../caderno.js"></script><script src="drive.js"></script><script src="app.js"></script></body></html>
